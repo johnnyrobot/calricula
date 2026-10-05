@@ -7,7 +7,7 @@ Logto (OIDC) auth over HTTP, the live Gemini / File Search RAG path).
 > These scripts are **NOT** run by CI and are **NOT** collected by pytest
 > (they live under `scripts/staging/`, not `tests/`, and are not named
 > `test_*.py`). They use real credentials and cost money / mutate data — run
-> them by hand. See the full runbook: [`docs/STAGING_VALIDATION.md`](../../docs/STAGING_VALIDATION.md).
+> them by hand.
 
 ## Scripts
 

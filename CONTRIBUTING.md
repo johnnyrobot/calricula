@@ -64,9 +64,3 @@ npm run lint
 Use the issue templates under **New issue**. For security-sensitive reports,
 please **do not** open a public issue — see the security note in the
 [Code of Conduct](./CODE_OF_CONDUCT.md) and contact the maintainers privately.
-
-## Release readiness
-
-If your change touches anything in [`RELEASE_CHECKLIST.md`](./RELEASE_CHECKLIST.md)
-(security/config, privacy/FERPA, migrations, deploy), please update that
-checklist in the same PR.

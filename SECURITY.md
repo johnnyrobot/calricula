@@ -61,10 +61,7 @@ including:
 - **Transport & infrastructure.** Terminate TLS, keep the host patched, run
   database backups, and configure monitoring/alerting for your deployment.
 - **Validate before going live.** Run the checks in
-  [`docs/STAGING_VALIDATION.md`](./docs/STAGING_VALIDATION.md) (migrations, auth,
+  [`scripts/staging/`](./scripts/staging/README.md) (migrations, auth,
   AI/RAG, health) against a staging environment before exposing an instance to
-  users. See [`docs/AUTH-LOGTO.md`](./docs/AUTH-LOGTO.md) for identity-provider
-  (Logto) tenant setup.
-
-See [`RELEASE_CHECKLIST.md`](./RELEASE_CHECKLIST.md) for the full
-pre-deployment checklist.
+  users. See [Logto Setup](./README.md#logto-setup) in the README for
+  identity-provider tenant setup.
