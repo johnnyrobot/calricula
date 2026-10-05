@@ -5,44 +5,9 @@
 
 An AI-assisted curriculum management platform that enables faculty to create, modify, and route Course Outlines of Record (CORs) and Programs through approval workflows.
 
-## Screenshots
+## Design
 
 A traditional academic "catalog of record" interface — parchment ground, a deep‑navy index rail, and a single gold accent for rules and status seals, with Source Serif 4 display type and IBM Plex Mono numerals. Screens were authored in [Paper](https://paper.design) and exported to the live Tailwind theme. (Desktop; the redesign is light‑only.)
-
-### Dashboard
-
-![Registrar's-desk dashboard with status counts, the approvals queue, and recent curriculum activity](docs/images/dashboard.png)
-
-### Courses & Course Outline of Record
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/courses.png" alt="Course Outlines of Record — ruled data table with codes, units, C-ID, and status seals" /></td>
-    <td width="50%"><img src="docs/images/course-outline.png" alt="Course Outline of Record — document view with units, requisites, SLOs, and content" /></td>
-  </tr>
-</table>
-
-### SLO Editor & CB Code Wizard
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/slo-editor.png" alt="Student Learning Outcomes editor with Bloom's verb picker and cognitive-level distribution" /></td>
-    <td width="50%"><img src="docs/images/cb-code-wizard.png" alt="CB Code Wizard translating plain-language questions into Title 5 / PCAH compliance codes" /></td>
-  </tr>
-</table>
-
-### Approvals & Sign In
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/approvals.png" alt="Approvals review queue showing Course Outlines of Record routed through the workflow" /></td>
-    <td width="50%"><img src="docs/images/login.png" alt="Sign in" /></td>
-  </tr>
-</table>
-
-### Design System
-
-![Academic design system — palette, type scale, status seals, and components](docs/images/design-system.png)
 
 ## Features
 
@@ -149,8 +114,7 @@ GEMINI_FILE_SEARCH_STORE_NAME=calricula-knowledge-base
 
 #### Logto / OIDC Authentication
 
-Full tenant setup (application, API resource, redirect URIs) is in
-[`docs/AUTH-LOGTO.md`](docs/AUTH-LOGTO.md). Summary of the variables:
+Tenant setup is covered under [Logto Setup](#logto-setup). Summary of the variables:
 
 ```env
 # Backend — Logto tenant issuer and Calricula's own API resource
@@ -210,20 +174,14 @@ DB_NAME=calricula
 
 Calricula can host the staff workspace of ApplicationX, a separate companion
 app for employer and career collaboration, inside its own layout. It is off by
-default. To enable it, set the `APPLICATIONX_*` variables (see `.env.example`)
-and read [docs/APPLICATIONX-EMBED.md](docs/APPLICATIONX-EMBED.md) for the
-two-token contract, the allowlisted operations and the local stub upstream.
+default. To enable it, set the `APPLICATIONX_*` variables (see `.env.example`).
 
 ---
 
 ## Logto Setup
 
 Calricula authenticates through [Logto](https://logto.io), a self-hostable
-OIDC provider (decision record: ADR-0001, summarised in
-[`docs/AUTH-LOGTO.md`](docs/AUTH-LOGTO.md) §0). The full walkthrough —
-creating the tenant, the "Traditional web" application, the API resource,
-connector email verification, and demo-mode tenant requirements — is in
-**[`docs/AUTH-LOGTO.md`](docs/AUTH-LOGTO.md)**. In short:
+OIDC provider. In short:
 
 1. Create a Logto tenant (self-hosted or Logto Cloud).
 2. Create a **"Traditional web" application** for Calricula with redirect URI
@@ -241,7 +199,7 @@ The seeded test users (`faculty@`, `chair@`, `admin@calricula.com`, ...) exist
 for dev mode only. They are stamped `auth_issuer = 'dev'`, so a Logto identity
 with one of those addresses gets its own fresh account rather than adopting
 the seeded one; do not create them in a production tenant, and do not load
-the seeds into a production database (`docs/AUTH-LOGTO.md` §6). Real users
+the seeds into a production database. Real users
 sign in through your tenant and are provisioned on first sign-in; assign
 roles in Calricula afterwards.
 
@@ -347,7 +305,7 @@ docker-compose -f docker-compose.prod.yml up -d
 docker-compose -f docker-compose.prod.yml exec backend alembic upgrade head
 
 # Load reference data (first time only). Not `seeds.seed_all`: that one also
-# creates the dev test users, courses and demo data (docs/AUTH-LOGTO.md §6).
+# creates the dev test users, courses and demo data.
 # seed_departments loads a reference division/department list; courses require
 # a department, so edit that list for your college first (the entries are in
 # backend/seeds/seed_departments.py) or maintain the tables directly afterwards.
@@ -381,7 +339,7 @@ OIDC_CLIENT_ID=<production-logto-web-app-id>
 - [ ] Never commit `.env` (or any Logto app secret / cookie secret) to git
 - [ ] Use HTTPS in production (configure nginx reverse proxy)
 - [ ] Set `NEXT_PUBLIC_AUTH_DEV_MODE=false` in production
-- [ ] Review the Logto tenant's connectors, MFA policy, and redirect URIs (`docs/AUTH-LOGTO.md`)
+- [ ] Review the Logto tenant's connectors, MFA policy, and redirect URIs
 - [ ] Enable rate limiting for AI endpoints
 
 ---
@@ -408,7 +366,7 @@ docker ps | grep postgres
 
 ### Logto (OIDC) Authentication Issues
 
-See the full troubleshooting table in [`docs/AUTH-LOGTO.md`](docs/AUTH-LOGTO.md). Common cases:
+Common cases:
 
 **Error**: API returns `503 authentication not configured` / `authentication temporarily unavailable`
 

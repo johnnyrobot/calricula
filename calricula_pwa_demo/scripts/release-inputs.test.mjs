@@ -43,7 +43,6 @@ async function git(cwd, ...args) {
  */
 const NON_INPUT_DIRECTORIES = new Set([
   'coverage',
-  'docs',
   'node_modules',
   'out',
   'playwright-report',
