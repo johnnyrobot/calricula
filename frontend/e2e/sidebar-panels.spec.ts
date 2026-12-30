@@ -142,7 +142,7 @@ test.describe('Course Editor Sidebar Panels', () => {
 
       if (panelCount > 0) {
         const content = await panelContent.first().textContent().catch(() => '');
-        console.log(`Panel content preview: ${content.substring(0, 200)}...`);
+        console.log(`Panel content preview: ${(content ?? '').substring(0, 200)}...`);
       }
     } else {
       console.log('Compliance panel button not found');
@@ -187,7 +187,7 @@ test.describe('Course Editor Sidebar Panels', () => {
 
       if (panelCount > 0) {
         const content = await panelContent.first().textContent().catch(() => '');
-        console.log(`Panel content preview: ${content.substring(0, 200)}...`);
+        console.log(`Panel content preview: ${(content ?? '').substring(0, 200)}...`);
       }
 
       // Look for close button
@@ -245,7 +245,7 @@ test.describe('Course Editor Sidebar Panels', () => {
 
       if (panelCount > 0) {
         const content = await panelContent.first().textContent().catch(() => '');
-        console.log(`Panel content preview: ${content.substring(0, 200)}...`);
+        console.log(`Panel content preview: ${(content ?? '').substring(0, 200)}...`);
       }
     } else {
       console.log('Comments panel button not found');
@@ -284,7 +284,7 @@ test.describe('Course Editor Sidebar Panels', () => {
 
       if (panelCount > 0) {
         const content = await panelContent.first().textContent().catch(() => '');
-        console.log(`Panel content preview: ${content.substring(0, 200)}...`);
+        console.log(`Panel content preview: ${(content ?? '').substring(0, 200)}...`);
       }
     } else {
       console.log('Materials panel button not found');
