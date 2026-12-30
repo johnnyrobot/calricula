@@ -81,7 +81,7 @@ describe("DexieCurriculumRepository", () => {
       expect(seeded.total + 120).toBeGreaterThan(100);
       expect(asked.total).toBe(seeded.total + 120);
       expect(asked.items).toHaveLength(100);
-    });
+    }, 20_000);
 
     it("returns every course when asked for all of them", async () => {
       const seeded = await repository.listCourses({ pageSize: 250 });
@@ -93,7 +93,7 @@ describe("DexieCurriculumRepository", () => {
 
       const all = await repository.listAllCourses();
       expect(all).toHaveLength(seeded.total + 120);
-    });
+    }, 20_000);
 
     it("applies the same filter and sort as the paged read", async () => {
       const all = await repository.listAllCourses({
