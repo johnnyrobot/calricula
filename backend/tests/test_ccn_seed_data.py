@@ -81,6 +81,7 @@ def ccn_disciplines(production_ccn_standards) -> Set[str]:
 class TestCIDFormatValidation:
     """Tests for CCN code format validation per AB 1111."""
 
+    @pytest.mark.db
     def test_all_ccn_standards_have_valid_cid(self, production_ccn_standards):
         """
         Every CCN standard must have a valid CCN code.
@@ -106,6 +107,7 @@ class TestCIDFormatValidation:
                 + "\n".join(invalid_cids[:10])  # Show first 10
             )
 
+    @pytest.mark.db
     def test_cid_starts_with_subject_code(self, production_ccn_standards):
         """CCN code should start with a valid subject code (2-6 letters)."""
         pattern = re.compile(r'^[A-Z]{2,6}\s+C\d{4}', re.IGNORECASE)
@@ -116,6 +118,7 @@ class TestCIDFormatValidation:
                     f"CCN code should start with subject code: {standard.ccn_code}"
                 )
 
+    @pytest.mark.db
     def test_cid_contains_common_identifier(self, production_ccn_standards):
         """CCN code must contain the 'C' common course identifier."""
         for standard in production_ccn_standards:
@@ -126,6 +129,7 @@ class TestCIDFormatValidation:
                     f"CCN code missing 'C' identifier: {standard.ccn_code}"
                 )
 
+    @pytest.mark.db
     def test_cid_course_number_is_4_digits(self, production_ccn_standards):
         """Course number portion of CCN code must be exactly 4 digits."""
         for standard in production_ccn_standards:
@@ -148,6 +152,7 @@ class TestCIDFormatValidation:
 class TestRequiredFieldsPresent:
     """Tests for required fields in CCN standards."""
 
+    @pytest.mark.db
     def test_ccn_standards_have_discipline(self, production_ccn_standards):
         """Every CCN standard must have a discipline code."""
         missing_discipline = []
@@ -162,6 +167,7 @@ class TestRequiredFieldsPresent:
                 + "\n".join(missing_discipline[:10])
             )
 
+    @pytest.mark.db
     def test_ccn_standards_have_title(self, production_ccn_standards):
         """Every CCN standard must have a title."""
         missing_title = []
@@ -176,6 +182,7 @@ class TestRequiredFieldsPresent:
                 + "\n".join(missing_title[:10])
             )
 
+    @pytest.mark.db
     def test_ccn_standards_have_valid_units(self, production_ccn_standards):
         """
         CCN standards with units > 0 should have reasonable values.
@@ -198,6 +205,7 @@ class TestRequiredFieldsPresent:
             f"Missing: {', '.join(s.ccn_code for s in without_units[:5])}"
         )
 
+    @pytest.mark.db
     def test_ccn_standards_units_in_valid_range(self, production_ccn_standards):
         """
         CCN standard units (when extracted) should be in reasonable range (0.5 - 10).
@@ -229,6 +237,7 @@ class TestRequiredFieldsPresent:
 class TestDisciplineTopCodeConsistency:
     """Tests for discipline to TOP code mapping."""
 
+    @pytest.mark.db
     def test_all_disciplines_have_top_codes(self, ccn_disciplines):
         """Every discipline in the CCN standards should have a TOP code mapping."""
         missing_mappings = []
@@ -243,6 +252,7 @@ class TestDisciplineTopCodeConsistency:
                 + ", ".join(sorted(missing_mappings))
             )
 
+    @pytest.mark.db
     def test_implied_top_code_matches_discipline(self, production_ccn_standards):
         """The implied_top_code should match the discipline's TOP code."""
         mismatched = []
@@ -262,6 +272,7 @@ class TestDisciplineTopCodeConsistency:
                 + "\n".join(mismatched[:10])
             )
 
+    @pytest.mark.db
     def test_top_codes_valid_format(self, production_ccn_standards):
         """All implied TOP codes should be in ####.## format."""
         pattern = re.compile(r'^\d{4}\.\d{2}$')
@@ -288,6 +299,7 @@ class TestDisciplineTopCodeConsistency:
 class TestSLOContentRequirementsFormat:
     """Tests for SLO and content requirements data format."""
 
+    @pytest.mark.db
     def test_slo_requirements_are_list(self, production_ccn_standards):
         """SLO requirements should be a list (or None/empty)."""
         invalid_type = []
@@ -305,6 +317,7 @@ class TestSLOContentRequirementsFormat:
                 + "\n".join(invalid_type)
             )
 
+    @pytest.mark.db
     def test_slo_requirements_contain_strings(self, production_ccn_standards):
         """SLO requirements list items should be non-empty strings."""
         invalid_items = []
@@ -327,6 +340,7 @@ class TestSLOContentRequirementsFormat:
                 + "\n".join(invalid_items[:10])
             )
 
+    @pytest.mark.db
     def test_content_requirements_are_list(self, production_ccn_standards):
         """Content requirements should be a list (or None/empty)."""
         invalid_type = []
@@ -344,6 +358,7 @@ class TestSLOContentRequirementsFormat:
                 + "\n".join(invalid_type)
             )
 
+    @pytest.mark.db
     def test_objectives_are_list_of_strings(self, production_ccn_standards):
         """Objectives should be a list of non-empty strings."""
         invalid = []
@@ -375,6 +390,7 @@ class TestSLOContentRequirementsFormat:
 class TestUniquenessConstraints:
     """Tests for uniqueness of CCN data."""
 
+    @pytest.mark.db
     def test_ccn_cid_is_unique(self, production_ccn_standards):
         """All CCN codes should be unique."""
         cids = [s.ccn_code for s in production_ccn_standards if s.ccn_code]
@@ -387,6 +403,7 @@ class TestUniquenessConstraints:
                 + ", ".join(unique_duplicates)
             )
 
+    @pytest.mark.db
     def test_ccn_code_is_unique(self, production_ccn_standards):
         """All CCN standard IDs (UUIDs) should be unique."""
         ids = [str(s.id) for s in production_ccn_standards]
@@ -400,6 +417,7 @@ class TestUniquenessConstraints:
 class TestExpectedStandardsCount:
     """Tests for expected CCN standards count and discipline coverage."""
 
+    @pytest.mark.db
     def test_minimum_standards_count(self, production_ccn_standards):
         """
         Should have at least 60 CCN standards (AB 1111 specifies 66+ templates).
@@ -411,6 +429,7 @@ class TestExpectedStandardsCount:
             "AB 1111 specifies 66+ templates."
         )
 
+    @pytest.mark.db
     def test_expected_standards_range(self, production_ccn_standards):
         """Standards count should be in reasonable range (60-150)."""
         count = len(production_ccn_standards)
@@ -418,6 +437,7 @@ class TestExpectedStandardsCount:
             f"CCN standards count {count} outside expected range 60-150"
         )
 
+    @pytest.mark.db
     def test_core_disciplines_present(self, ccn_disciplines):
         """
         Core CCN disciplines should be present.
@@ -456,6 +476,7 @@ class TestExpectedStandardsCount:
                 f"Found disciplines: {', '.join(sorted(ccn_disciplines))}"
             )
 
+    @pytest.mark.db
     def test_discipline_diversity(self, ccn_disciplines):
         """Should have at least 10 different disciplines."""
         count = len(ccn_disciplines)
@@ -472,6 +493,7 @@ class TestExpectedStandardsCount:
 class TestCBCodeImplications:
     """Tests for CB code implications per AB 1111."""
 
+    @pytest.mark.db
     def test_all_ccn_have_implied_cb05_a(self, production_ccn_standards):
         """
         All CCN standards should have implied_cb05 = 'A'.
@@ -500,6 +522,7 @@ class TestCBCodeImplications:
 class TestSpecialtyFlagsConsistency:
     """Tests for specialty flag consistency with CCN codes."""
 
+    @pytest.mark.db
     def test_honors_flag_matches_cid_suffix(self, production_ccn_standards):
         """is_honors flag should match 'H' suffix in CCN code."""
         mismatches = []
@@ -521,6 +544,7 @@ class TestSpecialtyFlagsConsistency:
                 + "\n".join(mismatches)
             )
 
+    @pytest.mark.db
     def test_lab_flag_matches_cid_suffix(self, production_ccn_standards):
         """is_lab_only flag should match 'L' suffix in CCN code."""
         mismatches = []

@@ -172,6 +172,7 @@ def test_ccn_standard_english(db_session):
 class TestCCNStandardsCRUD:
     """Tests for CCN Standards CRUD operations with database."""
 
+    @pytest.mark.db
     def test_ccn_standard_create(self, db_session):
         """Test creating a CCN standard in the database."""
         unique_id = uuid.uuid4().hex[:4]
@@ -192,6 +193,7 @@ class TestCCNStandardsCRUD:
         assert standard.discipline == "MATH"
         assert len(standard.slo_requirements) == 1
 
+    @pytest.mark.db
     def test_ccn_standard_query_by_discipline(self, db_session, test_ccn_standard):
         """Test querying CCN standards by discipline."""
         results = db_session.exec(
@@ -202,6 +204,7 @@ class TestCCNStandardsCRUD:
         # Verify our test standard is in results
         assert any(s.id == test_ccn_standard.id for s in results)
 
+    @pytest.mark.db
     def test_ccn_standard_query_by_ccn_code(self, db_session, test_ccn_standard):
         """Test querying CCN standards by CCN code."""
         result = db_session.exec(
@@ -212,6 +215,7 @@ class TestCCNStandardsCRUD:
         assert result.id == test_ccn_standard.id
         assert result.title == "Calculus I"
 
+    @pytest.mark.db
     def test_ccn_standard_update(self, db_session, test_ccn_standard):
         """Test updating a CCN standard."""
         original_title = test_ccn_standard.title
@@ -222,6 +226,7 @@ class TestCCNStandardsCRUD:
         assert test_ccn_standard.title == "Updated Calculus I"
         assert test_ccn_standard.title != original_title
 
+    @pytest.mark.db
     def test_ccn_standard_delete(self, db_session):
         """Test deleting a CCN standard."""
         unique_id = uuid.uuid4().hex[:4]
@@ -249,6 +254,7 @@ class TestCCNStandardsCRUD:
 class TestCCNMatchEndpointIntegration:
     """Integration tests for CCN Match endpoint with database."""
 
+    @pytest.mark.db
     def test_ccn_match_finds_standard(
         self, client, test_user_faculty, test_ccn_standard, db_session
     ):
@@ -272,6 +278,7 @@ class TestCCNMatchEndpointIntegration:
                 assert "matches" in data or "best_match" in data
                 assert data.get("total_matches", 0) >= 0
 
+    @pytest.mark.db
     def test_ccn_match_no_match_for_different_discipline(
         self, client, test_user_faculty, test_ccn_standard, db_session
     ):
@@ -298,6 +305,7 @@ class TestCCNMatchEndpointIntegration:
                     # If there is a match, confidence should be low
                     assert best_match.get("confidence_score", 0) < 0.5
 
+    @pytest.mark.db
     def test_ccn_match_with_slos(
         self, client, test_user_faculty, test_ccn_standard, db_session
     ):
@@ -345,6 +353,7 @@ class TestCCNMatchEndpointIntegration:
 class TestCCNNonMatchJustificationIntegration:
     """Integration tests for CCN non-match justification storage."""
 
+    @pytest.mark.db
     def test_justification_persists_to_db(
         self, client, test_user_faculty, test_course, db_session
     ):
@@ -377,6 +386,7 @@ class TestCCNNonMatchJustificationIntegration:
                 assert justification.reason_code == "vocational"
                 assert "CTE automotive" in justification.justification_text
 
+    @pytest.mark.db
     def test_justification_updates_existing(
         self, client, test_user_faculty, test_course, db_session
     ):
@@ -422,6 +432,7 @@ class TestCCNNonMatchJustificationIntegration:
                 assert len(justifications) == 1
                 assert justifications[0].reason_code == "local_need"
 
+    @pytest.mark.db
     def test_get_justification_by_course_id(
         self, client, test_user_faculty, test_course, db_session
     ):
@@ -448,6 +459,7 @@ class TestCCNNonMatchJustificationIntegration:
                 assert data["reason_code"] == "new_course"
                 assert data["course_id"] == str(test_course.id)
 
+    @pytest.mark.db
     def test_get_justification_not_found(
         self, client, test_user_faculty
     ):
@@ -464,6 +476,7 @@ class TestCCNNonMatchJustificationIntegration:
 
                 assert response.status_code == 404
 
+    @pytest.mark.db
     def test_justification_requires_auth(self, client, test_course):
         """Test that justification submission requires authentication."""
         response = client.post(
@@ -484,6 +497,7 @@ class TestCCNNonMatchJustificationIntegration:
 class TestCCNAdoptionIntegration:
     """Integration tests for CCN adoption workflow."""
 
+    @pytest.mark.db
     def test_ccn_adopt_standard(
         self, client, test_user_faculty, test_course, test_ccn_standard, db_session
     ):
@@ -517,6 +531,7 @@ class TestCCNAdoptionIntegration:
                 db_session.refresh(test_course)
                 assert test_course.ccn_code == test_ccn_standard.ccn_code
 
+    @pytest.mark.db
     def test_ccn_adopt_invalid_course(
         self, client, test_user_faculty, test_ccn_standard
     ):
@@ -537,6 +552,7 @@ class TestCCNAdoptionIntegration:
 
                 assert response.status_code == 404
 
+    @pytest.mark.db
     def test_ccn_adopt_invalid_standard(
         self, client, test_user_faculty, test_course
     ):
@@ -565,6 +581,7 @@ class TestCCNAdoptionIntegration:
 class TestCCNReferenceEndpoints:
     """Tests for CCN reference data endpoints."""
 
+    @pytest.mark.db
     def test_list_ccn_standards(self, client, test_ccn_standard):
         """Test listing CCN standards endpoint."""
         response = client.get("/api/reference/ccn-standards")
@@ -573,6 +590,7 @@ class TestCCNReferenceEndpoints:
         data = response.json()
         assert isinstance(data, list)
 
+    @pytest.mark.db
     def test_list_ccn_standards_filter_by_discipline(self, client, test_ccn_standard):
         """Test filtering CCN standards by discipline."""
         response = client.get("/api/reference/ccn-standards?discipline=MATH")
@@ -592,6 +610,7 @@ class TestCCNReferenceEndpoints:
 class TestCourseCcnAndCidDistinct:
     """A course can carry an AB 1111 CCN code AND a legacy C-ID as distinct values."""
 
+    @pytest.mark.db
     def test_course_stores_ccn_code_and_c_id_separately(
         self, db_session, test_department, test_user_faculty
     ):

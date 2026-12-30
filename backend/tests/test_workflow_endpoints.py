@@ -137,12 +137,14 @@ def draft_course(session, test_department, faculty_user):
 class TestSubmitEndpoint:
     """Tests for POST /api/courses/{id}/submit"""
 
+    @pytest.mark.db
     def test_submit_draft_course_as_author(self, client, draft_course, faculty_user, session):
         """Author should be able to submit their own draft course."""
         # This would require proper auth mocking
         # For now, just verify the endpoint exists and has correct logic
         assert draft_course.status == CourseStatus.DRAFT
 
+    @pytest.mark.db
     def test_submit_non_draft_course_fails(self, session, test_department, faculty_user):
         """Submitting a non-draft course should fail."""
         course = Course(
@@ -164,6 +166,7 @@ class TestSubmitEndpoint:
 class TestApproveEndpoint:
     """Tests for POST /api/courses/{id}/approve"""
 
+    @pytest.mark.db
     def test_approve_advances_to_correct_status(self, session, test_department, faculty_user):
         """Approving should advance to the next workflow stage."""
         # Create course in DeptReview status
@@ -205,6 +208,7 @@ class TestApproveEndpoint:
 class TestReturnEndpoint:
     """Tests for POST /api/courses/{id}/return"""
 
+    @pytest.mark.db
     def test_return_requires_comment(self, session, test_department, faculty_user):
         """Returning a course should require a comment."""
         course = Course(

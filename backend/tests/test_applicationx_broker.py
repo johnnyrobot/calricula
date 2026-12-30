@@ -317,6 +317,7 @@ def fake_broker(monkeypatch):
     return fb
 
 
+@pytest.mark.db
 def test_resolve_enriches_program_from_database(as_faculty, configured, fake_broker, db_session, test_department, test_user_faculty):
     p = Program(title="Nursing AS", type=ProgramType.AS, department_id=test_department.id, created_by=test_user_faculty.id, status=ProgramStatus.APPROVED)
     db_session.add(p)
@@ -335,6 +336,7 @@ def test_resolve_enriches_program_from_database(as_faculty, configured, fake_bro
     assert body["program_ref"]["revision"].endswith("+00:00")
 
 
+@pytest.mark.db
 def test_resolve_unknown_program_404_and_no_upstream_call(as_faculty, configured, fake_broker):
     r = as_faculty.post(
         "/api/applicationx/host-contexts/resolve",

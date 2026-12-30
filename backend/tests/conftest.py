@@ -8,7 +8,9 @@ This module provides:
 - Mock authentication fixtures
 """
 
+import os
 import pytest
+from sqlalchemy.exc import OperationalError
 import uuid
 from decimal import Decimal
 from typing import Generator
@@ -40,8 +42,12 @@ def _create_schema():
     """
     import app.models  # noqa: F401 -- register all SQLModel tables in metadata
     from app.core.database import create_db_and_tables, update_schema_for_lmi
-    create_db_and_tables()
-    update_schema_for_lmi()
+    try:
+        create_db_and_tables()
+        update_schema_for_lmi()
+    except OperationalError:
+        if os.environ.get("CALRICULA_TEST_NO_DB") != "1":
+            raise
     yield
 
 
