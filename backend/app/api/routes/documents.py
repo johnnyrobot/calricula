@@ -7,7 +7,6 @@ for RAG (Retrieval-Augmented Generation) with the AI Assistant.
 
 import os
 import uuid
-import shutil
 from datetime import datetime
 from typing import Optional, List
 from pathlib import Path

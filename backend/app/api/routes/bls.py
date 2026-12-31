@@ -26,7 +26,6 @@ from app.services.soc_occupations import (
     SOCOccupation,
     search_occupations,
     get_occupation_by_code,
-    get_major_groups,
     MAJOR_GROUPS,
 )
 from app.services.occupation_projections import (

@@ -19,7 +19,7 @@ import logging
 import asyncio
 import json
 from pathlib import Path
-from typing import Optional, List, Dict, Any, Tuple
+from typing import Optional, List, Dict, Any
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
@@ -269,43 +269,6 @@ class FileSearchService:
             logger.error(f"Failed to upload document: {str(e)}")
             raise
 
-    async def upload_documents_from_directory(
-        self,
-        directory: str,
-        document_type: str = "reference",
-        recursive: bool = False,
-    ) -> List[DocumentMetadata]:
-        """
-        Upload all supported documents from a directory.
-
-        Args:
-            directory: Path to the directory
-            document_type: Category for all documents
-            recursive: Whether to search subdirectories
-
-        Returns:
-            List of DocumentMetadata for uploaded files
-        """
-        dir_path = Path(directory)
-        if not dir_path.is_dir():
-            raise ValueError(f"Not a directory: {directory}")
-
-        pattern = "**/*" if recursive else "*"
-        uploaded = []
-
-        for file_path in dir_path.glob(pattern):
-            if file_path.suffix.lower() in self.SUPPORTED_MIME_TYPES:
-                try:
-                    metadata = await self.upload_document(
-                        str(file_path),
-                        document_type=document_type,
-                    )
-                    uploaded.append(metadata)
-                except Exception as e:
-                    logger.warning(f"Failed to upload {file_path}: {str(e)}")
-
-        return uploaded
-
     def list_uploaded_documents(
         self,
         document_type: Optional[str] = None,
@@ -436,39 +399,6 @@ class FileSearchService:
 
         except Exception as e:
             logger.error(f"RAG generation failed: {str(e)}")
-            return RAGResponse(
-                text="",
-                citations=[],
-                success=False,
-                error=str(e),
-            )
-
-    async def _generate_without_rag(
-        self,
-        query: str,
-        system_prompt: Optional[str] = None,
-    ) -> RAGResponse:
-        """Generate a response without RAG when no documents are available."""
-        self._ensure_configured()
-
-        full_prompt = ""
-        if system_prompt:
-            full_prompt = f"{system_prompt}\n\n---\n\n"
-        full_prompt += query
-
-        try:
-            response = self.client.models.generate_content(
-                model=self.model_name,
-                contents=full_prompt,
-                config=self._generation_config,
-            )
-            return RAGResponse(
-                text=response.text,
-                citations=[],
-                success=True,
-            )
-        except Exception as e:
-            logger.error(f"Generation failed: {str(e)}")
             return RAGResponse(
                 text="",
                 citations=[],
@@ -652,38 +582,6 @@ Please provide:
 2. What it means in practical terms for curriculum development
 3. Any related requirements or exceptions
 4. Common compliance issues to avoid"""
-
-        return await self.generate_with_rag(
-            query=query,
-            document_types=["regulation"],
-            system_prompt=CURRICULUM_RAG_SYSTEM_PROMPT,
-        )
-
-    async def check_compliance_requirement(
-        self,
-        requirement_type: str,
-        course_data: Dict[str, Any],
-    ) -> RAGResponse:
-        """
-        Check a specific compliance requirement against course data.
-
-        Args:
-            requirement_type: e.g., "unit_calculation", "cb_codes", "prerequisites"
-            course_data: Course information to check
-
-        Returns:
-            RAGResponse with compliance analysis
-        """
-        query = f"""Check the following course data for {requirement_type} compliance:
-
-Course Data:
-{json.dumps(course_data, indent=2)}
-
-Based on the regulations in PCAH and Title 5:
-1. Is this compliant? Why or why not?
-2. What specific regulation(s) apply?
-3. If not compliant, what needs to be changed?
-4. Are there any warnings or best practices to consider?"""
 
         return await self.generate_with_rag(
             query=query,
