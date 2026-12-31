@@ -27,27 +27,15 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 
 def _load_isolated(rel_path: str, mod_name: str):
-    """Load a module straight from its file, bypassing package ``__init__``.
-
-    The pure-Pydantic schema modules (common.py, departments.py) import only
-    pydantic + stdlib, so they can be exec'd in isolation. This deliberately
-    avoids importing the ``app.schemas`` package, whose ``__init__`` eagerly
-    imports every schema (one of which, programs.py, has a pre-existing,
-    unrelated enum bug) -- the live app never imports that package either.
-    """
+    """Load a module straight from its file, bypassing package ``__init__``."""
     spec = importlib.util.spec_from_file_location(mod_name, BACKEND_DIR / rel_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
-# The 15 files swept in WS-4 (config.py uses SettingsConfigDict).
+# The 10 files swept in WS-4 (config.py uses SettingsConfigDict).
 SWEPT_FILES = [
     "app/core/config.py",
-    "app/schemas/auth.py",
-    "app/schemas/courses.py",
-    "app/schemas/common.py",
-    "app/schemas/departments.py",
-    "app/schemas/programs.py",
     "app/api/routes/elumen.py",
     "app/api/routes/auth.py",
     "app/api/routes/workflow.py",
@@ -96,7 +84,7 @@ def test_schema_definitions_emit_no_pydantic_config_deprecation():
     """
     from pydantic import PydanticDeprecatedSince20
 
-    for idx, rel in enumerate(["app/schemas/common.py", "app/schemas/departments.py"]):
+    for idx, rel in enumerate(["app/api/routes/departments.py"]):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             _load_isolated(rel, f"ws4_dep_{idx}")
@@ -107,15 +95,12 @@ def test_schema_definitions_emit_no_pydantic_config_deprecation():
 @pytest.mark.unit
 def test_converted_models_expose_model_config():
     """Representative converted models carry their config on ``model_config``,
-    covering all three converted key styles."""
-    common = _load_isolated("app/schemas/common.py", "ws4_common_mc")
-    departments = _load_isolated("app/schemas/departments.py", "ws4_dept_mc")
+    covering two converted key styles."""
+    departments = _load_isolated("app/api/routes/departments.py", "ws4_dept_mc")
     from app.services.elumen_client import TenantResponse
 
     # from_attributes (was orm_mode style)
-    assert departments.DepartmentInfo.model_config.get("from_attributes") is True
-    # json_schema_extra
-    assert "example" in common.MessageResponse.model_config.get("json_schema_extra", {})
+    assert departments.DepartmentResponse.model_config.get("from_attributes") is True
     # populate_by_name
     assert TenantResponse.model_config.get("populate_by_name") is True
 
@@ -125,7 +110,7 @@ def test_from_attributes_behavior_preserved():
     """``from_attributes`` still lets a model validate from an ORM-like object."""
     import uuid
 
-    departments = _load_isolated("app/schemas/departments.py", "ws4_dept_attr")
+    departments = _load_isolated("app/api/routes/departments.py", "ws4_dept_attr")
     uid = uuid.uuid4()
 
     class _Row:
@@ -133,7 +118,7 @@ def test_from_attributes_behavior_preserved():
         name = "Mathematics"
         code = "MATH"
 
-    info = departments.DepartmentInfo.model_validate(_Row())
+    info = departments.DepartmentResponse.model_validate(_Row())
     assert info.name == "Mathematics"
     assert info.code == "MATH"
     assert info.id == uid
@@ -355,3 +340,12 @@ def test_non_production_allows_wildcard_allowed_hosts():
     """Outside production, the wildcard default remains acceptable."""
     s = Settings(ENVIRONMENT="development", ALLOWED_HOSTS=["*"])
     assert s.ALLOWED_HOSTS == ["*"]
+
+
+@pytest.mark.unit
+def test_requirement_type_has_no_bare_required_member():
+    """The canonical 'required' member is REQUIRED_CORE; bare REQUIRED never existed."""
+    from app.models.program import RequirementType
+
+    assert not hasattr(RequirementType, "REQUIRED")
+    assert RequirementType.REQUIRED_CORE.value == "RequiredCore"
