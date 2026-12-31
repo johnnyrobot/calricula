@@ -20,10 +20,3 @@ export {
   OverlaySpinner,
 } from './Spinner';
 
-export {
-  PageLoading,
-  CoursesPageLoading,
-  ProgramsPageLoading,
-  DashboardPageLoading,
-  ApprovalsPageLoading,
-} from './PageLoading';
