@@ -1,2 +1,2 @@
 // UI Components
-export { Tooltip, InfoTooltip, FieldLabel, HelpText } from './Tooltip';
+export { FieldLabel, HelpText } from './Tooltip';
