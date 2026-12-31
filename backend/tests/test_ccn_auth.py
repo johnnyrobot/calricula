@@ -340,6 +340,7 @@ class TestExpiredTokenHandling:
 class TestUserNotFound:
     """Tests for handling valid tokens with no matching user in database."""
 
+    @pytest.mark.db
     def test_ccn_match_valid_token_no_user(self, client):
         """Valid token, no existing user: get_current_user JIT-provisions a
         FACULTY user (deps.py auto-provision), so the request succeeds rather
@@ -373,6 +374,7 @@ class TestUserNotFound:
 class TestRoleBasedAccess:
     """Tests for role-based access control on CCN endpoints."""
 
+    @pytest.mark.db
     def test_faculty_can_submit_ccn_match(
         self, client, test_user_faculty
     ):
@@ -392,6 +394,7 @@ class TestRoleBasedAccess:
                 # Faculty should have access
                 assert response.status_code == 200
 
+    @pytest.mark.db
     def test_faculty_can_submit_justification(
         self, client, test_user_faculty, test_course
     ):
@@ -410,6 +413,7 @@ class TestRoleBasedAccess:
                 )
                 assert response.status_code == 200
 
+    @pytest.mark.db
     def test_admin_can_access_all_ccn_endpoints(
         self, client, test_user_admin
     ):
@@ -445,6 +449,7 @@ class TestRoleBasedAccess:
 class TestTokenRefreshScenarios:
     """Tests simulating token refresh scenarios."""
 
+    @pytest.mark.db
     def test_request_succeeds_after_token_refresh(
         self, client, test_user_faculty
     ):

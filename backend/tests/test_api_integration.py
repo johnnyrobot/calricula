@@ -147,6 +147,7 @@ class TestHealthEndpoints:
         assert data["status"] == "healthy"
         assert "timestamp" in data
 
+    @pytest.mark.db
     def test_database_health(self, client):
         """Test the database health check."""
         response = client.get("/health/db")
@@ -170,6 +171,7 @@ class TestCourseAPIIntegration:
         # depending on implementation - check the actual behavior
         assert response.status_code in [200, 401]
 
+    @pytest.mark.db
     def test_list_courses_authenticated(self, client, test_user_faculty, test_course):
         """Test listing courses with authentication."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -186,6 +188,7 @@ class TestCourseAPIIntegration:
                 assert "total" in data
                 assert "page" in data
 
+    @pytest.mark.db
     def test_get_course_by_id(self, client, test_user_faculty, test_course):
         """Test getting a single course by ID."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -203,6 +206,7 @@ class TestCourseAPIIntegration:
                 # Content field may be named "content" or "content_items"
                 assert "content" in data or "content_items" in data
 
+    @pytest.mark.db
     def test_get_course_not_found(self, client, test_user_faculty):
         """Test getting a course that doesn't exist."""
         fake_id = str(uuid.uuid4())
@@ -215,6 +219,7 @@ class TestCourseAPIIntegration:
                 )
                 assert response.status_code == 404
 
+    @pytest.mark.db
     def test_create_course(self, client, test_user_faculty, test_department, db_session):
         """Test creating a new course."""
         unique_num = uuid.uuid4().hex[:4]
@@ -243,6 +248,7 @@ class TestCourseAPIIntegration:
                 assert data["title"] == "New Integration Test Course"
                 assert data["status"] == "Draft"
 
+    @pytest.mark.db
     def test_update_course(self, client, test_user_faculty, test_course, test_department):
         """Test updating an existing course."""
         # PUT requires all fields, so include required fields
@@ -269,6 +275,7 @@ class TestCourseAPIIntegration:
                 data = response.json()
                 assert data["title"] == "Updated Integration Test Course"
 
+    @pytest.mark.db
     def test_filter_courses_by_status(self, client, test_user_faculty, test_course):
         """Test filtering courses by status."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -284,6 +291,7 @@ class TestCourseAPIIntegration:
                 for item in data.get("items", []):
                     assert item["status"] == "Draft"
 
+    @pytest.mark.db
     def test_search_courses(self, client, test_user_faculty, test_course):
         """Test searching courses by query."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -303,6 +311,7 @@ class TestCourseAPIIntegration:
 class TestProgramAPIIntegration:
     """Integration tests for Program API endpoints."""
 
+    @pytest.mark.db
     def test_list_programs(self, client, test_user_faculty, test_program):
         """Test listing programs."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -316,6 +325,7 @@ class TestProgramAPIIntegration:
                 data = response.json()
                 assert "items" in data
 
+    @pytest.mark.db
     def test_get_program_by_id(self, client, test_user_faculty, test_program):
         """Test getting a single program by ID."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -337,6 +347,7 @@ class TestProgramAPIIntegration:
 class TestDepartmentAPIIntegration:
     """Integration tests for Department API endpoints."""
 
+    @pytest.mark.db
     def test_list_departments(self, client, test_department, test_user_faculty):
         """Test listing departments."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -351,6 +362,7 @@ class TestDepartmentAPIIntegration:
                 assert "items" in data
                 assert "total" in data
 
+    @pytest.mark.db
     def test_get_department_by_id(self, client, test_department, test_user_faculty):
         """Test getting a single department by ID."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -373,6 +385,7 @@ class TestDepartmentAPIIntegration:
 class TestComplianceAPIIntegration:
     """Integration tests for Compliance API endpoints."""
 
+    @pytest.mark.db
     def test_compliance_audit(self, client, test_user_faculty, test_course):
         """Test the compliance audit endpoint."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -388,6 +401,7 @@ class TestComplianceAPIIntegration:
                 assert "score" in data or "overall_status" in data
                 assert "results" in data or "checks" in data
 
+    @pytest.mark.db
     def test_unit_validation(self, client, test_user_faculty):
         """Test the unit validation endpoint."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -409,6 +423,7 @@ class TestComplianceAPIIntegration:
                 assert "valid" in data or "is_valid" in data
                 assert "total_student_learning_hours" in data or "calculated_units" in data
 
+    @pytest.mark.db
     def test_cb_diagnostic_questions(self, client, test_user_faculty):
         """Test getting CB code diagnostic questions."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -430,6 +445,7 @@ class TestComplianceAPIIntegration:
 class TestWorkflowAPIIntegration:
     """Integration tests for Workflow API endpoints."""
 
+    @pytest.mark.db
     def test_submit_course_for_review(self, client, test_user_faculty, test_course, db_session):
         """Test submitting a course for review."""
         # Ensure course is in Draft status
@@ -447,6 +463,7 @@ class TestWorkflowAPIIntegration:
                 data = response.json()
                 assert data["new_status"] == "DeptReview"
 
+    @pytest.mark.db
     def test_approve_course_as_chair(self, client, test_user_chair, test_course, db_session):
         """Test approving a course as curriculum chair."""
         # Set course to DeptReview status
@@ -464,6 +481,7 @@ class TestWorkflowAPIIntegration:
                 data = response.json()
                 assert data["new_status"] == "CurriculumCommittee"
 
+    @pytest.mark.db
     def test_return_course_for_revision(self, client, test_user_chair, test_course, db_session):
         """Test returning a course for revision."""
         # Set course to DeptReview status
@@ -490,6 +508,7 @@ class TestWorkflowAPIIntegration:
 class TestReferenceDataAPIIntegration:
     """Integration tests for Reference Data API endpoints."""
 
+    @pytest.mark.db
     def test_get_top_codes(self, client):
         """Test getting TOP codes."""
         response = client.get("/api/reference/top-codes")
@@ -497,6 +516,7 @@ class TestReferenceDataAPIIntegration:
         data = response.json()
         assert isinstance(data, list)
 
+    @pytest.mark.db
     def test_get_ccn_standards(self, client):
         """Test getting CCN standards."""
         response = client.get("/api/reference/ccn-standards")
@@ -521,6 +541,7 @@ class TestReferenceDataAPIIntegration:
 class TestErrorHandling:
     """Tests for API error handling."""
 
+    @pytest.mark.db
     def test_invalid_uuid_format(self, client, test_user_faculty):
         """Test handling of invalid UUID format."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -532,6 +553,7 @@ class TestErrorHandling:
                 )
                 assert response.status_code == 422  # Validation error
 
+    @pytest.mark.db
     def test_missing_required_fields(self, client, test_user_faculty):
         """Test handling of missing required fields in POST."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -561,6 +583,7 @@ class TestErrorHandling:
 class TestPagination:
     """Tests for pagination functionality."""
 
+    @pytest.mark.db
     def test_course_list_pagination(self, client, test_user_faculty):
         """Test course list pagination parameters."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):
@@ -577,6 +600,7 @@ class TestPagination:
                 assert "pages" in data
                 assert "total" in data
 
+    @pytest.mark.db
     def test_program_list_pagination(self, client, test_user_faculty):
         """Test program list pagination parameters."""
         with patch("app.core.deps.get_current_user", return_value=test_user_faculty):

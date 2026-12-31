@@ -158,6 +158,7 @@ def course_with_slos(db_session, sample_course):
 class TestCourseModel:
     """Tests for the Course SQLModel."""
 
+    @pytest.mark.db
     def test_course_creation(self, test_department, faculty_user, db_session):
         """Test creating a course with all required fields."""
         course = Course(
@@ -193,6 +194,7 @@ class TestCourseModel:
         assert CourseStatus.ARTICULATION_REVIEW.value == "ArticulationReview"
         assert CourseStatus.APPROVED.value == "Approved"
 
+    @pytest.mark.db
     def test_course_default_values(self, test_department, faculty_user, db_session):
         """Test that default values are set correctly."""
         course = Course(
@@ -228,6 +230,7 @@ class TestCourseModel:
 class TestCourseListEndpoint:
     """Tests for GET /api/courses endpoint."""
 
+    @pytest.mark.db
     def test_course_list_response_structure(self, sample_course, db_session):
         """Verify the response structure of course list."""
         from app.api.routes.courses import CourseListResponse, CourseListItem
@@ -259,6 +262,7 @@ class TestCourseListEndpoint:
         assert response.limit == 25
         assert response.pages == 1
 
+    @pytest.mark.db
     def test_course_list_item_fields(self, sample_course):
         """Verify CourseListItem contains expected fields."""
         from app.api.routes.courses import CourseListItem
@@ -288,6 +292,7 @@ class TestCourseListEndpoint:
 class TestCourseDetailEndpoint:
     """Tests for GET /api/courses/{id} endpoint."""
 
+    @pytest.mark.db
     def test_course_detail_response_structure(self, sample_course):
         """Verify the response structure of course detail."""
         from app.api.routes.courses import CourseDetailResponse
@@ -412,6 +417,7 @@ class TestCourseUpdateEndpoint:
 class TestCourseDuplicateEndpoint:
     """Tests for POST /api/courses/{id}/duplicate endpoint."""
 
+    @pytest.mark.db
     def test_duplicate_increments_version(self, sample_course):
         """Verify duplicate creates a new version."""
         assert sample_course.version == 1
@@ -427,6 +433,7 @@ class TestCourseDuplicateEndpoint:
 class TestSLOOperations:
     """Tests for Student Learning Outcome operations."""
 
+    @pytest.mark.db
     def test_slo_creation(self, sample_course, db_session):
         """Test creating an SLO."""
         slo = StudentLearningOutcome(
@@ -504,6 +511,7 @@ class TestFiftyFourHourRule:
         assert total_hours == 216
         assert calculated_units == 4.0
 
+    @pytest.mark.db
     def test_unit_calculation_validation(self, sample_course):
         """Test that course hours match declared units."""
         # Sample course has 3 units, 3 lecture hours, 6 outside hours
@@ -554,6 +562,7 @@ class TestCBCodeValidation:
         non_vocational_value = "E"
         assert non_vocational_value in valid_cb09
 
+    @pytest.mark.db
     def test_cb_codes_stored_as_json(self, sample_course):
         """Test that CB codes are stored as JSON dictionary."""
         assert isinstance(sample_course.cb_codes, dict)

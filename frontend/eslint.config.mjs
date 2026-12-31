@@ -18,7 +18,6 @@ const eslintConfig = [
       'jest.config.js',
       'jest.setup.js',
       'playwright.config.ts',
-      'test-sidebar.js',
       '*.config.js',
       '*.config.ts',
     ],

@@ -82,6 +82,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
       - name: Lint
         run: npm run lint
         continue-on-error: true
@@ -89,3 +91,23 @@ jobs:
         run: npm run build
       - name: Unit tests
         run: npm test
+
+  pwa:
+    name: PWA demo (lint + typecheck + vitest + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: calricula_pwa_demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: calricula_pwa_demo/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:worker
+      - run: npm run build

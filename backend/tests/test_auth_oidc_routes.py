@@ -103,6 +103,7 @@ def client() -> TestClient:
 # (1) Dev tokens: looked up / provisioned by auth_subject, issuer "dev"
 # =============================================================================
 
+@pytest.mark.db
 def test_dev_token_looks_user_up_by_auth_subject(client, db_session, monkeypatch):
     """A documented dev-* token resolves to the row whose auth_subject matches
     the dev subject -- the column rename is what the lookup keys on."""
@@ -134,6 +135,7 @@ def test_dev_token_looks_user_up_by_auth_subject(client, db_session, monkeypatch
     assert body["role"] == UserRole.CURRICULUM_CHAIR.value
 
 
+@pytest.mark.db
 def test_dev_token_auto_provisions_with_dev_issuer(client, monkeypatch):
     """An unknown dev subject is auto-provisioned as FACULTY with
     auth_issuer='dev' (dev claims carry no real issuer)."""
@@ -175,6 +177,7 @@ def test_forged_token_is_401_even_in_dev_mode(client, monkeypatch):
 # (3) /login with a real ID token
 # =============================================================================
 
+@pytest.mark.db
 def test_login_with_id_token_provisions_user_with_email(client):
     unique = uuid.uuid4().hex[:8]
     sub = f"logto_new_{unique}"
@@ -200,6 +203,7 @@ def test_login_with_id_token_provisions_user_with_email(client):
 # (4) One-time legacy re-link (pre-migration row -> Logto subject)
 # =============================================================================
 
+@pytest.mark.db
 def test_login_relinks_legacy_row_by_verified_email(client, db_session):
     """A pre-migration row (auth_issuer NULL, subject still the retired
     provider's uid) is adopted by the Logto subject on first sign-in."""
@@ -231,6 +235,7 @@ def test_login_relinks_legacy_row_by_verified_email(client, db_session):
     assert relinked.role == UserRole.ADMIN
 
 
+@pytest.mark.db
 def test_login_does_not_relink_on_unverified_email(client, db_session):
     """An unverified email is not proof of ownership -- it must never adopt an
     existing row; a separate user is provisioned instead."""
@@ -264,6 +269,7 @@ def test_login_does_not_relink_on_unverified_email(client, db_session):
     assert provisioned.role == UserRole.FACULTY
 
 
+@pytest.mark.db
 def test_login_does_not_relink_a_row_that_already_has_an_issuer(client, db_session):
     """Only pre-migration rows (auth_issuer NULL) are adoptable. A row already
     linked to an issuer must not be hijacked by another subject claiming the
@@ -294,6 +300,7 @@ def test_login_does_not_relink_a_row_that_already_has_an_issuer(client, db_sessi
     assert resp.json()["user"]["id"] != str(linked_id)
 
 
+@pytest.mark.db
 def test_login_does_not_relink_a_seeded_dev_row(client, db_session):
     """Seeded accounts carry auth_issuer="dev" (seeds/seed_users.py), so a
     Logto identity presenting the same verified address -- including
@@ -335,6 +342,7 @@ def test_seeded_users_all_carry_the_dev_issuer():
     assert all(entry.get("auth_issuer") == "dev" for entry in SEED_USERS)
 
 
+@pytest.mark.db
 def test_login_merges_placeholder_row_into_legacy_row(client, db_session):
     """First sign-in race: the browser's API call lands before /login and
     get_current_user provisions a `{sub}@oidc.invalid` placeholder. When the
@@ -380,6 +388,7 @@ def test_login_merges_placeholder_row_into_legacy_row(client, db_session):
     assert _by_subject(new_sub).id == legacy_id
 
 
+@pytest.mark.db
 def test_login_keeps_placeholder_when_legacy_match_is_ambiguous(client, db_session):
     """Two NULL-issuer rows sharing the address: neither is adopted (the same
     rule as the plain re-link), so the placeholder is kept and repaired."""
@@ -420,6 +429,7 @@ def test_login_keeps_placeholder_when_legacy_match_is_ambiguous(client, db_sessi
         assert untouched.auth_issuer is None
 
 
+@pytest.mark.db
 def test_login_abandons_merge_when_placeholder_has_dependants(client, db_session, caplog):
     """If something already references the placeholder row, deleting it is
     refused: fall back to keeping (and repairing) the placeholder, leave the
@@ -482,6 +492,7 @@ def test_login_abandons_merge_when_placeholder_has_dependants(client, db_session
 # (5) Demo mode
 # =============================================================================
 
+@pytest.mark.db
 def test_demo_mode_login_rejects_non_demo_email(client, monkeypatch):
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     unique = uuid.uuid4().hex[:8]
@@ -499,6 +510,7 @@ def test_demo_mode_login_rejects_non_demo_email(client, monkeypatch):
     assert _by_subject(f"logto_nondemo_{unique}") is None
 
 
+@pytest.mark.db
 def test_demo_mode_login_allows_demo_email(client, monkeypatch):
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     unique = uuid.uuid4().hex[:8]
@@ -516,6 +528,7 @@ def test_demo_mode_login_allows_demo_email(client, monkeypatch):
     assert _by_subject(sub) is not None
 
 
+@pytest.mark.db
 def test_demo_mode_protected_route_does_not_auto_provision(client, monkeypatch):
     """The demo gate lives at /login. A protected route must not silently
     create the account that /login would have refused."""
@@ -567,6 +580,7 @@ def test_unconfigured_provider_fails_closed(client, monkeypatch):
 # (7) Only a *verified* email claim is ever trusted
 # =============================================================================
 
+@pytest.mark.db
 def test_access_token_provisions_with_placeholder_email(client):
     """An access token carries no email claim, and users.email is NOT NULL, so
     the row gets an undeliverable placeholder rather than a guess."""
@@ -581,6 +595,7 @@ def test_access_token_provisions_with_placeholder_email(client):
     assert created.full_name == "New User"
 
 
+@pytest.mark.db
 def test_login_with_unverified_email_provisions_placeholder(client):
     """An unverified email claim is attacker-chosen text. It must never be
     stored as the user's address -- other users see it in workflow responses."""
@@ -602,6 +617,7 @@ def test_login_with_unverified_email_provisions_placeholder(client):
     assert resp.json()["user"]["email"] == f"{sub}@oidc.invalid"
 
 
+@pytest.mark.db
 def test_login_replaces_placeholder_email_with_verified_email(client):
     """Once the same subject proves an address at sign-in, the placeholder the
     access-token path left behind is repaired."""
@@ -623,6 +639,7 @@ def test_login_replaces_placeholder_email_with_verified_email(client):
     assert _by_subject(sub).email == email
 
 
+@pytest.mark.db
 def test_login_does_not_overwrite_a_real_email(client, db_session):
     """Only a placeholder is repaired. A real stored address is never rewritten
     from a token, verified or not."""
@@ -655,6 +672,7 @@ def test_login_does_not_overwrite_a_real_email(client, db_session):
     assert _by_subject(sub).email == stored
 
 
+@pytest.mark.db
 def test_login_repairs_placeholder_full_name(client):
     """The access-token path has no `name` claim and stores "New User"; the ID
     token at sign-in carries one, so repair the display name too."""
@@ -681,6 +699,7 @@ def test_login_repairs_placeholder_full_name(client):
     assert _by_subject(sub).full_name == "Real Name"
 
 
+@pytest.mark.db
 def test_demo_mode_login_rejects_unverified_demo_email(client, monkeypatch):
     """The demo gate reads the verified address only -- an unverified
     'demo@...' claim must not open a demo deployment."""
@@ -704,6 +723,7 @@ def test_demo_mode_login_rejects_unverified_demo_email(client, monkeypatch):
 # (8) The legacy re-link window can be closed by configuration
 # =============================================================================
 
+@pytest.mark.db
 def test_legacy_relink_can_be_disabled(client, db_session, monkeypatch):
     """Once every pre-migration user has signed in, the deployer sets
     AUTH_LEGACY_RELINK=false and email matching stops adopting rows."""
@@ -749,6 +769,7 @@ def test_legacy_relink_is_enabled_by_default():
 # (9) Demo mode is enforced on every request, not just at sign-in
 # =============================================================================
 
+@pytest.mark.db
 def test_demo_mode_refuses_an_existing_non_demo_user(client, db_session, monkeypatch):
     """A row that predates DEMO_MODE (or was provisioned before it was turned
     on) must not keep access to a demo deployment."""
@@ -780,6 +801,7 @@ def test_demo_mode_refuses_an_existing_non_demo_user(client, db_session, monkeyp
     assert "demo" in resp.json()["detail"].lower()
 
 
+@pytest.mark.db
 def test_demo_mode_allows_an_existing_demo_user(client, db_session, monkeypatch):
     monkeypatch.setattr(settings, "DEMO_MODE", True)
     monkeypatch.setattr(settings, "AUTH_DEV_MODE", True)
