@@ -14,12 +14,7 @@ import { AI_OUTPUT_LIMITS } from "../../../shared/ai-limits";
 
 import type { AITask } from "./types";
 
-export {
-  AI_COMPLIANCE_SOURCE_PACK,
-  AI_TOP_CODE_CATALOG,
-  type ComplianceSourceId,
-  type TopCodeValue,
-} from "../../../shared/ai-catalog";
+export { AI_COMPLIANCE_SOURCE_PACK } from "../../../shared/ai-catalog";
 
 const trimmedText = (maximum: number) =>
   z.string().trim().min(1).max(maximum);
@@ -35,15 +30,15 @@ export const AI_HISTORY_CONTEXT_LIMIT = 10;
 
 const complianceSourceIds = AI_COMPLIANCE_SOURCE_IDS;
 
-export const ChatOutputSchema = z
+const ChatOutputSchema = z
   .object({ message: trimmedText(AI_OUTPUT_LIMITS.chat.message) })
   .strict();
 
-export const CatalogDescriptionOutputSchema = z
+const CatalogDescriptionOutputSchema = z
   .object({ description: trimmedText(AI_OUTPUT_LIMITS["catalog-description"].description) })
   .strict();
 
-export const SLOOutputSchema = z
+const SLOOutputSchema = z
   .object({
     slos: z
       .array(trimmedText(AI_OUTPUT_LIMITS.slos.slo))
@@ -53,7 +48,7 @@ export const SLOOutputSchema = z
   })
   .strict();
 
-export const ContentOutlineTopicSchema = z
+const ContentOutlineTopicSchema = z
   .object({
     sequence: z.number().int().min(1).max(AI_OUTPUT_LIMITS["content-outline"].maxTopics),
     topic: trimmedText(AI_OUTPUT_LIMITS["content-outline"].topic),
@@ -69,7 +64,7 @@ export const ContentOutlineTopicSchema = z
   })
   .strict();
 
-export const ContentOutlineOutputSchema = z
+const ContentOutlineOutputSchema = z
   .object({
     topics: z
       .array(ContentOutlineTopicSchema)
@@ -99,7 +94,7 @@ const TopCodeSuggestionSchema = z
   })
   .strict();
 
-export const TopCodeOutputSchema = z
+const TopCodeOutputSchema = z
   .object({
     suggestions: z
       .array(TopCodeSuggestionSchema)
@@ -113,7 +108,7 @@ export const TopCodeOutputSchema = z
   })
   .strict();
 
-export const ProgramNarrativeOutputSchema = z
+const ProgramNarrativeOutputSchema = z
   .object({
     goalsAndObjectives: trimmedText(AI_OUTPUT_LIMITS["program-narrative"].goalsAndObjectives),
     catalogDescription: trimmedText(AI_OUTPUT_LIMITS["program-narrative"].catalogDescription),
@@ -141,7 +136,7 @@ const ComplianceCitationSchema = z
   })
   .strict();
 
-export const ComplianceExplanationOutputSchema = z
+const ComplianceExplanationOutputSchema = z
   .object({
     explanation: trimmedText(AI_OUTPUT_LIMITS["compliance-explanation"].explanation),
     recommendations: z

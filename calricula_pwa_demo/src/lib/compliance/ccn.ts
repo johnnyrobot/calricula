@@ -22,7 +22,7 @@ import {
   type ParsedCCNCode,
 } from "./types";
 
-export const DISCIPLINE_TOP_CODES = Object.freeze({
+const DISCIPLINE_TOP_CODES = Object.freeze({
   MATH: "1701.00",
   STAT: "1701.00",
   ENGL: "1501.00",
@@ -208,18 +208,7 @@ export function validateLegacyCIDFormat(
     : false;
 }
 
-export function formatCCNCode(
-  subject: string,
-  courseNumber: string,
-  specialty = "",
-): string {
-  const normalizedSubject = subject.trim().toUpperCase();
-  const normalizedNumber = courseNumber.replace(/\D/g, "").padStart(4, "0").slice(0, 4);
-  const normalizedSpecialty = specialty.trim().toUpperCase();
-  return `${normalizedSubject} C${normalizedNumber}${normalizedSpecialty}`;
-}
-
-export function getTopCodeForDiscipline(
+function getTopCodeForDiscipline(
   discipline: string | null | undefined,
 ): string | undefined {
   if (!discipline) {

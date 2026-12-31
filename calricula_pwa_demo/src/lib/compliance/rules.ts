@@ -26,7 +26,7 @@ import type {
   RequisiteGraphEdge,
 } from "./types";
 
-export const BLOOM_LEVELS = [
+const BLOOM_LEVELS = [
   "Remember",
   "Understand",
   "Apply",
@@ -35,13 +35,13 @@ export const BLOOM_LEVELS = [
   "Create",
 ] as const;
 
-export const HIGHER_ORDER_BLOOM_LEVELS = [
+const HIGHER_ORDER_BLOOM_LEVELS = [
   "Analyze",
   "Evaluate",
   "Create",
 ] as const;
 
-export const WEAK_SLO_VERBS = [
+const WEAK_SLO_VERBS = [
   "understand",
   "know",
   "learn",
@@ -49,7 +49,7 @@ export const WEAK_SLO_VERBS = [
   "be aware of",
 ] as const;
 
-export const REQUISITE_VALIDATION_TYPES = [
+const REQUISITE_VALIDATION_TYPES = [
   "Content Review",
   "Statutory",
   "Sequential",
@@ -128,7 +128,7 @@ function resolveOptions(options: ComplianceOptions): Required<ComplianceOptions>
   };
 }
 
-export function checkBasicInformation(course: unknown): readonly ComplianceResult[] {
+function checkBasicInformation(course: unknown): readonly ComplianceResult[] {
   const results: ComplianceResult[] = [];
   const title = stringField(course, "title");
   const description = stringField(

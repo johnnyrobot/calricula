@@ -30,7 +30,7 @@ export const COMPLIANCE_CATEGORIES = [
 ] as const;
 export type ComplianceCategory = (typeof COMPLIANCE_CATEGORIES)[number];
 
-export type ComplianceAuthority =
+type ComplianceAuthority =
   | "regulation"
   | "official-guidance"
   | "demo-heuristic";
