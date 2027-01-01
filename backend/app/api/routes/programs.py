@@ -15,7 +15,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlmodel import Session, select, func, or_
+from sqlmodel import Session, select, func
 from pydantic import ConfigDict, BaseModel, Field
 
 from app.core.database import get_session
@@ -23,8 +23,6 @@ from app.core.deps import get_current_user, require_admin
 from app.models.user import User, UserRole
 from app.models.program import (
     Program,
-    ProgramCreate,
-    ProgramRead,
     ProgramUpdate,
     ProgramType,
     ProgramStatus,

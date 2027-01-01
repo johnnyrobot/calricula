@@ -1,0 +1,8 @@
+{
+  "ignore": [
+    "scripts/ai-eval-fixtures.d.mts",
+    "scripts/ai-eval-samples.d.mts",
+    "scripts/serve-static-export.d.mts"
+  ],
+  "ignoreDependencies": ["lighthouse"]
+}

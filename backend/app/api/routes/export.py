@@ -8,7 +8,6 @@ Provides endpoints for exporting Course Outlines of Record (CORs) and Programs:
 
 import uuid
 import io
-import html
 from datetime import datetime
 from decimal import Decimal
 from typing import Optional

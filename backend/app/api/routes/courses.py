@@ -21,14 +21,12 @@ from pydantic import ConfigDict, BaseModel, field_validator
 
 from app.core.database import get_session
 from app.utils.ccn_utils import validate_ccn_format, validate_cid_format
-from app.core.deps import get_current_user, require_role, require_admin, require_reviewer
+from app.core.deps import get_current_user, require_admin, require_reviewer
 from app.models.user import User, UserRole
 from app.models.workflow import WorkflowHistory, EntityType
 from app.models.notification import Notification, NotificationType
 from app.models.course import (
     Course,
-    CourseCreate,
-    CourseRead,
     CourseUpdate,
     CourseStatus,
     StudentLearningOutcome,
@@ -1249,7 +1247,6 @@ async def create_course_requisite(
         )
 
     # Validate requisite_course_id if provided
-    req_course_info = None
     if requisite_data.requisite_course_id:
         req_course = session.get(Course, requisite_data.requisite_course_id)
         if not req_course:
@@ -1270,12 +1267,6 @@ async def create_course_requisite(
                 detail=f"Circular dependency detected: {req_course.subject_code} {req_course.course_number} "
                        f"already requires this course directly or indirectly"
             )
-        req_course_info = RequisiteCourseInfo(
-            id=req_course.id,
-            subject_code=req_course.subject_code,
-            course_number=req_course.course_number,
-            title=req_course.title,
-        )
 
     # Create requisite
     requisite = CourseRequisite(
@@ -1489,7 +1480,7 @@ async def delete_course_requisite(
 # Student Learning Outcomes (SLO) Endpoints
 # =============================================================================
 
-from app.models.course import BloomLevel, SLORead
+from app.models.course import BloomLevel
 
 
 class SLOCreateRequest(BaseModel):

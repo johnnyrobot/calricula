@@ -26,7 +26,7 @@ from app.models.course import (
     StudentLearningOutcome,
     CourseContent,
 )
-from app.models.reference import CrossListing, CrossListingCreate, CrossListingRead
+from app.models.reference import CrossListing
 from app.models.department import Department
 
 router = APIRouter()

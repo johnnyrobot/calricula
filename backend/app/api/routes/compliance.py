@@ -1114,13 +1114,11 @@ async def find_ccn_matches_enhanced(
         match_reasons = []
 
         # 1. Exact subject code match (highest priority - 35% weight)
-        subject_match = False
         if request.subject_code:
             subject_upper = request.subject_code.upper()
             discipline_variants = discipline_map.get(subject_upper, [subject_upper])
             if standard.discipline in discipline_variants or subject_upper == standard.discipline:
                 confidence += 0.35
-                subject_match = True
                 match_reasons.append(f"Discipline match: {standard.discipline}")
 
         # 2. Title similarity (30% weight)
@@ -1675,8 +1673,6 @@ async def validate_content_hours(
         allocation_percentage = 0.0 if total_allocated == 0 else 100.0
 
     # Determine status and validity
-    # Allow 5% tolerance for "complete" status
-    tolerance = Decimal("0.05")  # 5%
 
     if total_contact_hours == 0:
         status_str = "no_contact_hours"
@@ -2659,7 +2655,6 @@ async def adopt_ccn_standard(
     - Logs adoption with user, course, and CCN standard info
     """
     import logging
-    from datetime import datetime
 
     logger = logging.getLogger(__name__)
 

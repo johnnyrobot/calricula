@@ -711,7 +711,6 @@ async def suggest_program_narrative(
 from app.services.file_search_service import (
     get_file_search_service,
     get_calricula_rag_service,
-    DocumentMetadata,
 )
 
 

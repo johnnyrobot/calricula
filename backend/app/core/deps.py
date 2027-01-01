@@ -8,7 +8,6 @@ Provides dependency injection for:
 """
 
 from typing import List, Optional, Callable
-import uuid
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials

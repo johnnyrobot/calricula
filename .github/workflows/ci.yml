@@ -44,6 +44,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
+      - name: Ruff ratchet (unused imports and variables)
+        run: ruff check app --select F401,F841
       - name: Seed reference data
         # The seed-data tests (test_ccn_seed_data, reference endpoints) read
         # pre-seeded rows from the DB. Create the schema and seed only the two
@@ -82,6 +84,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Knip ratchet (unused files and dependencies)
+        run: npx --yes knip --no-progress --include files,dependencies
       - name: Type check
         run: npx tsc --noEmit
       - name: Lint
@@ -105,6 +109,8 @@ jobs:
           cache: npm
           cache-dependency-path: calricula_pwa_demo/package-lock.json
       - run: npm ci
+      - name: Knip ratchet (unused files and dependencies)
+        run: npx --yes knip --no-progress --include files,dependencies
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

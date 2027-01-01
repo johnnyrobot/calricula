@@ -5,7 +5,6 @@ Provides endpoints for uploading, managing, and indexing documents
 for RAG (Retrieval-Augmented Generation) with the AI Assistant.
 """
 
-import os
 import uuid
 from datetime import datetime
 from typing import Optional, List
@@ -20,7 +19,6 @@ from app.core.deps import get_current_user
 from app.models.user import User
 from app.models.document import (
     RAGDocument,
-    RAGDocumentCreate,
     RAGDocumentRead,
     RAGDocumentUpdate,
     RAGDocumentType,
