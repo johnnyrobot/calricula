@@ -84,8 +84,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         run: npm ci
-      - name: Knip ratchet (unused files and dependencies)
-        run: npx --yes knip --no-progress --include files,dependencies
+      - name: Knip ratchet (unused files and packages)
+        run: npx --yes knip@6.59.0 --no-progress --include files,dependencies,devDependencies
       - name: Type check
         run: npx tsc --noEmit
       - name: Lint
@@ -109,8 +109,8 @@ jobs:
           cache: npm
           cache-dependency-path: calricula_pwa_demo/package-lock.json
       - run: npm ci
-      - name: Knip ratchet (unused files and dependencies)
-        run: npx --yes knip --no-progress --include files,dependencies
+      - name: Knip ratchet (unused files and packages)
+        run: npx --yes knip@6.59.0 --no-progress --include files,dependencies,devDependencies
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

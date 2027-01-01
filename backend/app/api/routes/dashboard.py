@@ -11,7 +11,7 @@ import uuid
 from typing import List, Optional
 from datetime import datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import Session, select, func
 from pydantic import BaseModel
 
@@ -495,8 +495,8 @@ async def get_department_analytics(
 
         status_counts = {}
         for course in all_courses:
-            status = course.status.value
-            status_counts[status] = status_counts.get(status, 0) + 1
+            course_status = course.status.value
+            status_counts[course_status] = status_counts.get(course_status, 0) + 1
 
         courses_by_status = [
             CoursesByStatusItem(
