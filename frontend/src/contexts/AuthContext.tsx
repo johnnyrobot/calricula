@@ -508,8 +508,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         throw new Error('Password sign-in is disabled. Use your college account to sign in.');
       }
       const devUser = DEV_USERS[email.toLowerCase()];
-      // Accept Test123! for dev users OR the real demo password
-      const validPasswords = ['Test123!', 'dont4get'];
+      // Dev users sign in with the documented dev password
+      const validPasswords = ['Test123!'];
       if (devUser && validPasswords.includes(password)) {
         console.log('[DEV MODE] Signing in as:', email);
         setUser(devUser);

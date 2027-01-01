@@ -27,7 +27,7 @@ test.describe('Login and Dashboard Exploration', () => {
 
     // Step 3: Fill in password field
     console.log('\n=== STEP 3: Filling Password Field ===');
-    await page.fill('input[type="password"]', 'dont4get');
+    await page.fill('input[type="password"]', 'Test123!');
     console.log('Password field filled');
 
     // Step 4: Click the Sign in button

@@ -12,7 +12,7 @@ test.describe('User Menu and Theme Toggle Tests', () => {
     // 2. Fill in login credentials
     console.log('Step 2: Filling in login credentials...');
     await page.fill('input[type="email"]', 'demo@calricula.com');
-    await page.fill('input[type="password"]', 'dont4get');
+    await page.fill('input[type="password"]', 'Test123!');
 
     // 3. Click sign in
     console.log('Step 3: Clicking sign in button...');

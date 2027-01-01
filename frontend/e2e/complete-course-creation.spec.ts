@@ -11,7 +11,7 @@ import { test, expect } from '@playwright/test';
 
 const TEST_CREDENTIALS = {
   email: 'demo@calricula.com',
-  password: 'dont4get'
+  password: 'Test123!'
 };
 
 // Generate unique course data to avoid "already exists" errors
