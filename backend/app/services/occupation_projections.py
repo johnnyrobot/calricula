@@ -1511,11 +1511,6 @@ def search_projections(query: str, limit: int = 20) -> List[OccupationProjection
     return results
 
 
-def get_all_projections() -> List[OccupationProjection]:
-    """Get all available occupation projections."""
-    return [get_projection(code) for code in OCCUPATION_PROJECTIONS.keys() if get_projection(code)]
-
-
 def get_available_soc_codes() -> List[str]:
     """Get list of SOC codes that have projection data available."""
     return list(OCCUPATION_PROJECTIONS.keys())

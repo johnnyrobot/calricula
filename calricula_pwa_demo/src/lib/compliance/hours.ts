@@ -11,7 +11,7 @@ export const MINIMUM_HOURS_PER_UNIT = 48;
 export const CONVENTIONAL_HOURS_PER_UNIT = 54;
 export const DEFAULT_TOLERANCE_UNITS = 0.25;
 
-export const DEFAULT_COMPLIANCE_OPTIONS = Object.freeze({
+const DEFAULT_COMPLIANCE_OPTIONS = Object.freeze({
   semesterWeeks: SEMESTER_WEEKS,
   minimumHoursPerUnit: MINIMUM_HOURS_PER_UNIT,
   conventionalHoursPerUnit: CONVENTIONAL_HOURS_PER_UNIT,

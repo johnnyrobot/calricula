@@ -538,4 +538,3 @@ export function BloomsVerbPicker({
   );
 }
 
-export default BloomsVerbPicker;

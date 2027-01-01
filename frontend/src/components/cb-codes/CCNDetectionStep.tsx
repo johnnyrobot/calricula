@@ -465,4 +465,3 @@ export function CCNDetectionStep({
   );
 }
 
-export default CCNDetectionStep;

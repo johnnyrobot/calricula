@@ -9,7 +9,6 @@ import {
   DocumentTextIcon,
   ArrowTrendingUpIcon,
   ArrowTrendingDownIcon,
-  ExclamationTriangleIcon,
   BriefcaseIcon,
   AcademicCapIcon,
   BuildingOffice2Icon,
@@ -75,12 +74,6 @@ interface OESWageData {
   annual_25th?: number;
   annual_75th?: number;
   annual_90th?: number;
-}
-
-interface OccupationOption {
-  key: string;
-  code: string;
-  name: string;
 }
 
 interface OccupationSearchResult {

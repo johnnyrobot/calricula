@@ -22,7 +22,7 @@ import {
 // Types
 // ===========================================
 
-export type EmptyStateVariant =
+type EmptyStateVariant =
   | 'courses'
   | 'programs'
   | 'drafts'
@@ -175,7 +175,7 @@ const sizeConfigs = {
 // EmptyState Component
 // ===========================================
 
-export function EmptyState({
+function EmptyState({
   variant,
   hasFilters = false,
   title,
@@ -270,16 +270,7 @@ export function EmptyProgramsState({ hasFilters = false }: { hasFilters?: boolea
   return <EmptyState variant="programs" hasFilters={hasFilters} />;
 }
 
-export function EmptyDraftsState({ hasFilters = false }: { hasFilters?: boolean }) {
-  return <EmptyState variant="drafts" hasFilters={hasFilters} />;
-}
-
 export function EmptyApprovalsState({ message }: { message?: string }) {
   return <EmptyState variant="approvals" message={message} />;
 }
 
-export function EmptySearchState() {
-  return <EmptyState variant="search" hasFilters />;
-}
-
-export default EmptyState;

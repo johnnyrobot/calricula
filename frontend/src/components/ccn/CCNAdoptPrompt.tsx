@@ -21,9 +21,7 @@ import {
   BookOpenIcon,
   AcademicCapIcon,
 } from '@heroicons/react/24/outline';
-import {
-  SparklesIcon as SparklesSolidIcon,
-} from '@heroicons/react/24/solid';
+import { SparklesIcon as SparklesSolidIcon } from '@heroicons/react/24/solid';
 
 // ===========================================
 // Types
@@ -491,4 +489,3 @@ export function CCNAdoptPromptCompact({
   );
 }
 
-export default CCNAdoptPrompt;

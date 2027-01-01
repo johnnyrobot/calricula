@@ -168,24 +168,6 @@ async def get_current_user(
     return user
 
 
-async def get_current_user_optional(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
-    session: Session = Depends(get_session),
-) -> Optional[User]:
-    """
-    Like get_current_user but returns None instead of raising an error
-    if the user is not authenticated. Useful for endpoints that work
-    differently for authenticated vs anonymous users.
-    """
-    if credentials is None:
-        return None
-
-    try:
-        return await get_current_user(credentials, session)
-    except HTTPException:
-        return None
-
-
 def require_role(required_role: UserRole) -> Callable:
     """
     Create a dependency that requires a specific user role.

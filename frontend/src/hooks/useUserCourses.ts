@@ -117,4 +117,3 @@ export function useUserCourses({
   };
 }
 
-export default useUserCourses;

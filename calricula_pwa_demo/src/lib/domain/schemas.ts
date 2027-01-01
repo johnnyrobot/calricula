@@ -5,9 +5,9 @@ export const DEMO_SEED_VERSION = "2026.07.30.1";
 export const DEMO_APP_VERSION = "0.1.0";
 export const DEMO_BACKUP_KIND = "calricula-local-backup" as const;
 
-export const UuidSchema = z.string().uuid();
-export const IsoUtcSchema = z.string().datetime({ offset: true });
-export const UnitValueSchema = z
+const UuidSchema = z.string().uuid();
+const IsoUtcSchema = z.string().datetime({ offset: true });
+const UnitValueSchema = z
   .string()
   .regex(/^(0|[1-9]\d*)(\.\d+)?$/, "Expected a canonical non-negative decimal string");
 
@@ -21,10 +21,10 @@ export function canonicalDecimal(value: string | number): string {
   return canonical || "0";
 }
 
-export const RoleSchema = z.enum(["faculty", "chair", "articulation", "admin"]);
+const RoleSchema = z.enum(["faculty", "chair", "articulation", "admin"]);
 export type Role = z.infer<typeof RoleSchema>;
 
-export const CourseStatusSchema = z.enum([
+const CourseStatusSchema = z.enum([
   "Draft",
   "Department Review",
   "Curriculum Committee",
@@ -33,10 +33,10 @@ export const CourseStatusSchema = z.enum([
 ]);
 export type CourseStatus = z.infer<typeof CourseStatusSchema>;
 
-export const ProgramStatusSchema = z.enum(["Draft", "Review", "Approved"]);
+const ProgramStatusSchema = z.enum(["Draft", "Review", "Approved"]);
 export type ProgramStatus = z.infer<typeof ProgramStatusSchema>;
 
-export const ProgramTypeSchema = z.enum([
+const ProgramTypeSchema = z.enum([
   "AA",
   "AS",
   "AAT",
@@ -46,14 +46,12 @@ export const ProgramTypeSchema = z.enum([
 ]);
 export type ProgramType = z.infer<typeof ProgramTypeSchema>;
 
-export const RequisiteTypeSchema = z.enum([
+const RequisiteTypeSchema = z.enum([
   "Prerequisite",
   "Corequisite",
   "Advisory",
 ]);
-export type RequisiteType = z.infer<typeof RequisiteTypeSchema>;
-
-export const RequisiteValidationTypeSchema = z.enum([
+const RequisiteValidationTypeSchema = z.enum([
   "Content Review",
   "Statutory",
   "Sequential",
@@ -61,11 +59,7 @@ export const RequisiteValidationTypeSchema = z.enum([
   "Recency",
   "Other",
 ]);
-export type RequisiteValidationType = z.infer<
-  typeof RequisiteValidationTypeSchema
->;
-
-export const RequirementTypeSchema = z.enum([
+const RequirementTypeSchema = z.enum([
   "Required Core",
   "List A",
   "List B",
@@ -73,10 +67,10 @@ export const RequirementTypeSchema = z.enum([
 ]);
 export type RequirementType = z.infer<typeof RequirementTypeSchema>;
 
-export const EntityTypeSchema = z.enum(["Course", "Program"]);
+const EntityTypeSchema = z.enum(["Course", "Program"]);
 export type EntityType = z.infer<typeof EntityTypeSchema>;
 
-export const NotificationTypeSchema = z.enum([
+const NotificationTypeSchema = z.enum([
   "submission",
   "approval",
   "return",
@@ -84,9 +78,7 @@ export const NotificationTypeSchema = z.enum([
   "assignment",
   "system",
 ]);
-export type NotificationType = z.infer<typeof NotificationTypeSchema>;
-
-export const BloomLevelSchema = z.enum([
+const BloomLevelSchema = z.enum([
   "Remember",
   "Understand",
   "Apply",
@@ -94,9 +86,7 @@ export const BloomLevelSchema = z.enum([
   "Evaluate",
   "Create",
 ]);
-export type BloomLevel = z.infer<typeof BloomLevelSchema>;
-
-export const ActorSchema = z.object({
+const ActorSchema = z.object({
   id: UuidSchema,
   email: z.string().email(),
   fullName: z.string().min(1),
@@ -107,7 +97,7 @@ export const ActorSchema = z.object({
 });
 export type Actor = z.infer<typeof ActorSchema>;
 
-export const DivisionSchema = z.object({
+const DivisionSchema = z.object({
   id: UuidSchema,
   code: z.string().min(1),
   name: z.string().min(1),
@@ -116,7 +106,7 @@ export const DivisionSchema = z.object({
 });
 export type Division = z.infer<typeof DivisionSchema>;
 
-export const DepartmentSchema = z.object({
+const DepartmentSchema = z.object({
   id: UuidSchema,
   divisionId: UuidSchema,
   code: z.string().min(1),
@@ -126,7 +116,7 @@ export const DepartmentSchema = z.object({
 });
 export type Department = z.infer<typeof DepartmentSchema>;
 
-export const TopCodeSchema = z.object({
+const TopCodeSchema = z.object({
   id: UuidSchema,
   code: z.string().regex(/^\d{2,4}\.\d{2}$/),
   title: z.string().min(1),
@@ -135,14 +125,14 @@ export const TopCodeSchema = z.object({
 });
 export type TopCode = z.infer<typeof TopCodeSchema>;
 
-export const CcnCodeSchema = z
+const CcnCodeSchema = z
   .string()
   .regex(
     /^[A-Z]{2,6} C\d{4}[HLSE]{0,2}$/,
     "Expected an AB 1111 CCN code such as ENGL C1000",
   );
 
-export const CCNStandardSchema = z.object({
+const CCNStandardSchema = z.object({
   id: UuidSchema,
   ccnCode: CcnCodeSchema,
   discipline: z.string().regex(/^[A-Z]{2,6}$/),
@@ -365,7 +355,7 @@ export const AIConversationSchema = z.object({
 });
 export type AIConversation = z.infer<typeof AIConversationSchema>;
 
-export const AIArtifactSchema = z.object({
+const AIArtifactSchema = z.object({
   id: UuidSchema,
   actorId: UuidSchema,
   conversationId: UuidSchema.nullable(),
@@ -435,7 +425,7 @@ const BACKUP_RECORD_KEYS = [
   "aiArtifacts",
 ] as const;
 
-export const BackupRecordsSchema = z.record(z.string(), z.array(z.unknown()));
+const BackupRecordsSchema = z.record(z.string(), z.array(z.unknown()));
 export type BackupRecords = z.infer<typeof BackupRecordsSchema>;
 
 /**

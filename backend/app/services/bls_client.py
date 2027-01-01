@@ -137,19 +137,6 @@ class CPIData(BaseModel):
     is_latest: bool = False
 
 
-class OESData(BaseModel):
-    """Occupational Employment Statistics data."""
-    series_id: str
-    area_name: Optional[str] = None
-    occupation_name: Optional[str] = None
-    year: str
-    period: str
-    period_name: str
-    value: float  # wage or employment value
-    data_type: Optional[str] = None  # e.g., "hourly_mean", "annual_mean", "employment"
-    is_latest: bool = False
-
-
 class OESWageData(BaseModel):
     """Complete OES wage data for an occupation in an area."""
     area_code: str
@@ -601,31 +588,3 @@ class BLSClient:
 
         return results
 
-    async def get_oes_by_soc(
-        self,
-        soc_code: str,
-        area: str = "national",
-    ) -> Optional[OESWageData]:
-        """
-        Get OES wage data for a specific SOC code and area.
-
-        Args:
-            soc_code: SOC code (e.g., "29-1141" or "291141")
-            area: Area key (e.g., "national", "california", "los_angeles")
-
-        Returns:
-            OESWageData or None if not found
-        """
-        results = await self.get_oes_wages(
-            occupation=soc_code.replace("-", ""),
-            areas=[area],
-        )
-        return results[0] if results else None
-
-    def get_available_occupations(self) -> Dict[str, Dict[str, str]]:
-        """Get list of common occupations available for OES queries."""
-        return COMMON_OCCUPATIONS
-
-    def get_available_oes_areas(self) -> Dict[str, Dict[str, str]]:
-        """Get list of areas available for OES queries."""
-        return OES_AREAS

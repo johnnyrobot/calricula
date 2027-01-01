@@ -266,4 +266,3 @@ export const MyCoursesList: React.FC<MyCoursesListProps> = ({
   );
 };
 
-export default MyCoursesList;

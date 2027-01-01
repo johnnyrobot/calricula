@@ -135,4 +135,3 @@ export function ThemeToggle({ variant = 'dropdown', size = 'md' }: ThemeTogglePr
   );
 }
 
-export default ThemeToggle;

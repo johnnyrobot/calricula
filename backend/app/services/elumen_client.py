@@ -776,15 +776,3 @@ class SynceLumenClient:
 
         return programs
 
-
-# Convenience functions
-
-
-def get_elumen_client() -> SynceLumenClient:
-    """Get a synchronous eLumen client instance."""
-    return SynceLumenClient()
-
-
-async def get_async_elumen_client() -> eLumenClient:
-    """Get an async eLumen client (must use as context manager)."""
-    return eLumenClient()

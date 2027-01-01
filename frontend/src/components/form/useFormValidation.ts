@@ -20,7 +20,7 @@ export interface ValidationRule<T = string> {
   validateOn?: ('change' | 'blur' | 'submit')[];
 }
 
-export interface FieldConfig<T = string> {
+interface FieldConfig<T = string> {
   /** Human-readable label for the field */
   label: string;
   /** Validation rules to apply */
@@ -32,16 +32,6 @@ export interface FieldConfig<T = string> {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type FieldConfigs = Record<string, FieldConfig<any>>;
 
-export interface FormValidationState {
-  /** All field errors keyed by field name */
-  errors: Record<string, string | undefined>;
-  /** Fields that have been touched (blurred) */
-  touched: Record<string, boolean>;
-  /** Whether form has been submitted at least once */
-  submitted: boolean;
-  /** Whether form is currently valid */
-  isValid: boolean;
-}
 
 export interface UseFormValidationReturn<T extends FieldConfigs> {
   /** Current error for each field */
@@ -216,7 +206,7 @@ export function useFormValidation<T extends FieldConfigs>(
     const newErrors: Record<string, string | undefined> = {};
     let isValid = true;
 
-    for (const [name, config] of Object.entries(configsRef.current)) {
+    for (const [name] of Object.entries(configsRef.current)) {
       const value = formData[name];
       const error = validateField(name as keyof T, value, formData);
       newErrors[name] = error;
@@ -326,4 +316,3 @@ export function useFormValidation<T extends FieldConfigs>(
   };
 }
 
-export default useFormValidation;

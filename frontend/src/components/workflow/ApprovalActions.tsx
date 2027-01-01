@@ -10,7 +10,6 @@ import { useState } from 'react';
 import {
   CheckCircleIcon,
   ArrowUturnLeftIcon,
-  ChatBubbleLeftEllipsisIcon,
   ExclamationTriangleIcon,
 } from '@heroicons/react/24/outline';
 import { CheckCircleIcon as CheckCircleSolid } from '@heroicons/react/24/solid';
@@ -356,4 +355,3 @@ export function ApprovalActions({
   );
 }
 
-export default ApprovalActions;

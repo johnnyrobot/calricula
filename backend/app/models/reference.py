@@ -227,16 +227,3 @@ class CCNNonMatchJustification(CCNNonMatchJustificationBase, table=True):
     course_id: uuid.UUID = Field(foreign_key="courses.id", unique=True)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
-
-
-class CCNNonMatchJustificationCreate(CCNNonMatchJustificationBase):
-    """Schema for creating a CCN non-match justification."""
-    course_id: uuid.UUID
-
-
-class CCNNonMatchJustificationRead(CCNNonMatchJustificationBase):
-    """Schema for reading CCN non-match justification data."""
-    id: uuid.UUID
-    course_id: uuid.UUID
-    created_at: datetime
-    updated_at: datetime

@@ -20,14 +20,14 @@ import {
   XMarkIcon,
   ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
-import { api, CourseDetail, SLOItem, ContentItem, RequisiteItem } from '@/lib/api';
+import { CourseDetail, SLOItem, ContentItem, RequisiteItem } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 
 // ===========================================
 // Types
 // ===========================================
 
-export type ComplianceStatus = 'pass' | 'fail' | 'warn';
+type ComplianceStatus = 'pass' | 'fail' | 'warn';
 
 export interface ComplianceResult {
   rule_id: string;
@@ -55,7 +55,6 @@ interface ComplianceAuditSidebarProps {
   isOpen: boolean;
   onClose: () => void;
   course: CourseDetail;
-  currentSection?: string;
 }
 
 // ===========================================
@@ -376,7 +375,6 @@ export function ComplianceAuditSidebar({
   isOpen,
   onClose,
   course,
-  currentSection,
 }: ComplianceAuditSidebarProps) {
   const { getToken } = useAuth();
   const [auditResult, setAuditResult] = useState<ComplianceAuditResponse | null>(null);
@@ -668,4 +666,3 @@ export function ComplianceAuditSidebar({
   );
 }
 
-export default ComplianceAuditSidebar;

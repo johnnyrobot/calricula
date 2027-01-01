@@ -29,7 +29,6 @@ import { api, CourseListItem, CourseStatus } from '@/lib/api';
 
 interface VersionHistoryPanelProps {
   courseId: string;
-  currentVersion?: number;
 }
 
 // =============================================================================
@@ -163,7 +162,7 @@ function VersionItem({ version, isCurrentVersion, onCompare }: VersionItemProps)
 // Main Component
 // =============================================================================
 
-export default function VersionHistoryPanel({ courseId, currentVersion = 1 }: VersionHistoryPanelProps) {
+export default function VersionHistoryPanel({ courseId }: VersionHistoryPanelProps) {
   const { getToken } = useAuth();
   const [versions, setVersions] = useState<CourseListItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -273,7 +272,7 @@ export default function VersionHistoryPanel({ courseId, currentVersion = 1 }: Ve
       {/* Version List */}
       {isExpanded && (
         <div className="space-y-3">
-          {versions.map((version, index) => (
+          {versions.map((version) => (
             <VersionItem
               key={version.id}
               version={version}

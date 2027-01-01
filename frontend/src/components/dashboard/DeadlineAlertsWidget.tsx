@@ -315,4 +315,3 @@ export const DeadlineAlertsWidget: React.FC<DeadlineAlertsWidgetProps> = ({
   );
 };
 
-export default DeadlineAlertsWidget;

@@ -1,1 +1,0 @@
-export { PwaUpdater } from './PwaUpdater';

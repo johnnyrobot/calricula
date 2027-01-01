@@ -19,7 +19,6 @@ import {
   CheckCircleIcon,
   ExclamationCircleIcon,
   DocumentArrowDownIcon,
-  ArrowDownTrayIcon,
   ArrowsRightLeftIcon,
   ChartBarIcon,
   DocumentTextIcon,
@@ -28,7 +27,7 @@ import {
   ArrowTopRightOnSquareIcon,
 } from '@heroicons/react/24/outline';
 import { PageShell } from '@/components/layout';
-import { WorkflowProgressBar, WorkflowProgressBarCompact, WorkflowStatus, WorkflowHistoryPanel, ApprovalActions } from '@/components/workflow';
+import { WorkflowProgressBar, WorkflowStatus, WorkflowHistoryPanel, ApprovalActions } from '@/components/workflow';
 import { VersionHistoryPanel } from '@/components/versions';
 import { LMIDetailView } from '@/components/lmi';
 import { CCNAlignmentBadge } from '@/components/ccn';
@@ -674,7 +673,6 @@ export default function CourseDetailPage() {
             {/* Version History */}
             <VersionHistoryPanel
               courseId={course.id}
-              currentVersion={course.version}
             />
 
             {/* Workflow History */}

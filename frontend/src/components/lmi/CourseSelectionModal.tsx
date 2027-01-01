@@ -11,7 +11,7 @@ import { AnimatedModal } from '@/components/animations/AnimatedModal';
 import { useToast } from '@/components/toast';
 import { CourseListItem } from '@/lib/api';
 
-export interface WageData {
+interface WageData {
   soc_code?: string;
   occupation_title: string;
   area?: string;
@@ -215,7 +215,6 @@ export const CourseSelectionModal: React.FC<CourseSelectionModalProps> = ({
                 </RadioGroup.Label>
                 <div className="space-y-2 max-h-96 overflow-y-auto">
                   {filteredCourses.map((course) => {
-                    const isSelected = selectedCourseId === course.id;
                     const courseLabel = `${course.subject_code} ${course.course_number}`;
 
                     return (
@@ -322,4 +321,3 @@ export const CourseSelectionModal: React.FC<CourseSelectionModalProps> = ({
   );
 };
 
-export default CourseSelectionModal;

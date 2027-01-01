@@ -17,7 +17,7 @@ import {
   UserCircleIcon,
   ChevronRightIcon,
 } from '@heroicons/react/24/outline';
-import { api, ApprovalQueueItem, ApprovalCountsResponse, CourseStatus } from '@/lib/api';
+import { api, ApprovalQueueItem, CourseStatus } from '@/lib/api';
 import { useAuth, UserProfile } from '@/contexts/AuthContext';
 
 // ===========================================
@@ -286,4 +286,3 @@ export const PendingApprovalWidget: React.FC<PendingApprovalWidgetProps> = ({
   );
 };
 
-export default PendingApprovalWidget;

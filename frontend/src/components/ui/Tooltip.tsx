@@ -70,7 +70,7 @@ const iconSizes = {
 // Tooltip Component
 // ===========================================
 
-export function Tooltip({
+function Tooltip({
   content,
   children,
   position = 'top',
@@ -175,7 +175,7 @@ export function Tooltip({
 // InfoTooltip Component - Shorthand for info icons
 // ===========================================
 
-export function InfoTooltip({
+function InfoTooltip({
   content,
   position = 'top',
   iconSize = 'md',
@@ -279,4 +279,3 @@ export function HelpText({
   );
 }
 
-export default Tooltip;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
   MagnifyingGlassIcon,
   BriefcaseIcon,
@@ -8,17 +8,14 @@ import {
   ChartBarIcon,
   ExclamationTriangleIcon,
   PlusIcon,
-  XMarkIcon,
-  DocumentTextIcon,
   AcademicCapIcon,
   UserGroupIcon,
-  CheckCircleIcon,
 } from '@heroicons/react/24/outline';
 import { PageShell } from '@/components/layout';
 import { useToast } from '@/components/toast';
 import { CourseSelectionModal } from '@/components/lmi';
 import { useUserCourses } from '@/hooks/useUserCourses';
-import { api, CourseListItem } from '@/lib/api';
+import { api } from '@/lib/api';
 
 // Types matching Backend Pydantic Models
 interface WageData {

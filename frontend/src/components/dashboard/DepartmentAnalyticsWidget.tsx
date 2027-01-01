@@ -62,7 +62,7 @@ const StatusBar: React.FC<StatusBarProps> = ({ items, totalCourses }) => {
     <div className="space-y-2">
       {/* Stacked Bar */}
       <div className="flex h-4 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <div
             key={item.status}
             className={`${getStatusColor(item.status)} transition-all duration-500`}
@@ -285,4 +285,3 @@ export const DepartmentAnalyticsWidget: React.FC<DepartmentAnalyticsWidgetProps>
   );
 };
 
-export default DepartmentAnalyticsWidget;

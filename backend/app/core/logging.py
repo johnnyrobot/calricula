@@ -5,22 +5,15 @@ Provides:
 - JSON-formatted logs for production
 - Human-readable logs for development
 - Request ID tracking for distributed tracing
-- Request/response timing
 - Error logging with stack traces
 """
 
 import json
 import logging
 import sys
-import time
-import uuid
 from contextvars import ContextVar
 from datetime import datetime
 from typing import Any, Dict, Optional
-
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
-from starlette.responses import Response
 
 # Context variable for request ID - allows access across async tasks
 request_id_var: ContextVar[Optional[str]] = ContextVar("request_id", default=None)
@@ -126,18 +119,6 @@ class StructuredLogger(logging.Logger):
 
         super()._log(level, msg, args, exc_info=exc_info, extra=extra)
 
-    def info_with_fields(self, msg: str, **kwargs) -> None:
-        """Log info with extra fields."""
-        self._log_with_extra(logging.INFO, msg, (), **kwargs)
-
-    def error_with_fields(self, msg: str, exc_info: bool = False, **kwargs) -> None:
-        """Log error with extra fields."""
-        self._log_with_extra(logging.ERROR, msg, (), exc_info=exc_info, **kwargs)
-
-    def warning_with_fields(self, msg: str, **kwargs) -> None:
-        """Log warning with extra fields."""
-        self._log_with_extra(logging.WARNING, msg, (), **kwargs)
-
 
 def configure_logging(
     log_level: str = "INFO",
@@ -184,108 +165,3 @@ def configure_logging(
     return logger
 
 
-class RequestLoggingMiddleware(BaseHTTPMiddleware):
-    """
-    Middleware for logging HTTP requests and responses.
-
-    Features:
-    - Assigns unique request ID to each request
-    - Logs request method, path, and timing
-    - Logs response status code and duration
-    - Captures errors with stack traces
-    """
-
-    def __init__(self, app, logger: logging.Logger, exclude_paths: Optional[list] = None):
-        super().__init__(app)
-        self.logger = logger
-        self.exclude_paths = exclude_paths or ["/health", "/health/db", "/health/pool", "/docs", "/redoc", "/openapi.json"]
-
-    async def dispatch(self, request: Request, call_next) -> Response:
-        # Skip logging for excluded paths
-        if request.url.path in self.exclude_paths:
-            return await call_next(request)
-
-        # Generate and set request ID
-        request_id = str(uuid.uuid4())
-        request_id_var.set(request_id)
-
-        # Record start time
-        start_time = time.perf_counter()
-
-        # Get client IP
-        client_ip = request.client.host if request.client else "unknown"
-
-        # Log request
-        self.logger.info(
-            f"Request started: {request.method} {request.url.path}",
-        )
-
-        # Process request
-        try:
-            response = await call_next(request)
-
-            # Calculate duration
-            duration_ms = (time.perf_counter() - start_time) * 1000
-
-            # Log response
-            log_data = {
-                "method": request.method,
-                "path": request.url.path,
-                "status_code": response.status_code,
-                "duration_ms": round(duration_ms, 2),
-                "client_ip": client_ip,
-                "request_id": request_id,
-            }
-
-            # Add query params if present
-            if request.query_params:
-                log_data["query_params"] = dict(request.query_params)
-
-            # Log at appropriate level based on status code
-            if response.status_code >= 500:
-                self.logger.error(
-                    f"Request completed: {request.method} {request.url.path} - {response.status_code} ({duration_ms:.2f}ms)"
-                )
-            elif response.status_code >= 400:
-                self.logger.warning(
-                    f"Request completed: {request.method} {request.url.path} - {response.status_code} ({duration_ms:.2f}ms)"
-                )
-            else:
-                self.logger.info(
-                    f"Request completed: {request.method} {request.url.path} - {response.status_code} ({duration_ms:.2f}ms)"
-                )
-
-            # Add request ID to response headers for tracing
-            response.headers["X-Request-ID"] = request_id
-
-            return response
-
-        except Exception as e:
-            # Calculate duration even on error
-            duration_ms = (time.perf_counter() - start_time) * 1000
-
-            # Log error with stack trace
-            self.logger.error(
-                f"Request failed: {request.method} {request.url.path} - {type(e).__name__}: {str(e)} ({duration_ms:.2f}ms)",
-                exc_info=True,
-            )
-
-            # Re-raise to let FastAPI handle the error response
-            raise
-
-        finally:
-            # Clean up context
-            request_id_var.set(None)
-
-
-def get_logger(name: str = "calricula-api") -> logging.Logger:
-    """
-    Get a logger instance by name.
-
-    Args:
-        name: Logger name (usually module name)
-
-    Returns:
-        Logger instance
-    """
-    return logging.getLogger(name)

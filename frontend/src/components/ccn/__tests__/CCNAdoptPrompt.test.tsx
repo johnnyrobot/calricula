@@ -1,6 +1,6 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CCNAdoptPrompt, CCNAdoptPromptCompact, CCNMatchResult, CCNStandard } from '../CCNAdoptPrompt';
+import { CCNAdoptPrompt, CCNAdoptPromptCompact, CCNMatchResult } from '../CCNAdoptPrompt';
 
 describe('CCNAdoptPrompt', () => {
   const mockMatch: CCNMatchResult = {

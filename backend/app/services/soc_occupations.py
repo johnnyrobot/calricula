@@ -907,25 +907,6 @@ SOC_OCCUPATIONS: List[Dict[str, str]] = [
 ]
 
 
-def get_occupation_list() -> List[SOCOccupation]:
-    """
-    Get the full list of SOC occupations with major group information.
-
-    Returns:
-        List of SOCOccupation objects
-    """
-    result = []
-    for occ in SOC_OCCUPATIONS:
-        major_group = occ["code"][:2]
-        result.append(SOCOccupation(
-            code=occ["code"],
-            title=occ["title"],
-            major_group=major_group,
-            major_group_title=MAJOR_GROUPS.get(major_group, "Unknown"),
-        ))
-    return result
-
-
 def search_occupations(query: str, limit: int = 20) -> List[SOCOccupation]:
     """
     Search occupations by title or code.
@@ -985,8 +966,3 @@ def get_occupation_by_code(code: str) -> Optional[SOCOccupation]:
             )
 
     return None
-
-
-def get_major_groups() -> Dict[str, str]:
-    """Get dictionary of major occupation groups."""
-    return MAJOR_GROUPS

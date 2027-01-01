@@ -122,4 +122,3 @@ export function HostStatePanel({ resolution, onRetry, standaloneUrl }: HostState
   );
 }
 
-export default HostStatePanel;

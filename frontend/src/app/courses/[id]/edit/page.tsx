@@ -19,7 +19,6 @@ import {
   CheckCircleIcon,
   ExclamationCircleIcon,
   CloudArrowUpIcon,
-  XMarkIcon,
   ShieldCheckIcon,
   ChatBubbleLeftRightIcon,
   DocumentArrowUpIcon,
@@ -50,7 +49,7 @@ import { CommentPanel } from '@/components/comments';
 import { DocumentUploadPanel } from '@/components/documents';
 import { CrossListingEditor } from '@/components/cross-listing';
 import { LMIPanel } from '@/components/lmi';
-import { FieldLabel, HelpText } from '@/components/ui';
+import { FieldLabel } from '@/components/ui';
 
 // ===========================================
 // Types & Constants
@@ -279,8 +278,6 @@ function BasicInfoSection({ course, onChange, onBlur }: BasicInfoSectionProps) {
   // Auto-calculate hours based on units and course type
   // Following the 54-hour rule: Total Student Hours / 54 = Units
   const autoCalculateHours = (units: number, type: CourseType) => {
-    const totalHoursNeeded = units * 54; // Target total student hours
-
     let lectureHours = 0;
     let labHours = 0;
     let activityHours = 0;
@@ -854,33 +851,6 @@ function ContentSection({ course, onChange }: ContentSectionProps) {
 }
 
 // ===========================================
-// Placeholder Section Components
-// ===========================================
-
-function PlaceholderSection({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">
-          {title}
-        </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {description}
-        </p>
-      </div>
-      <div className="flex items-center justify-center py-16 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
-        <div className="text-center">
-          <Cog6ToothIcon className="h-12 w-12 mx-auto text-slate-400 dark:text-slate-600 mb-3" />
-          <p className="text-slate-500 dark:text-slate-400">
-            This section is coming soon.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ===========================================
 // Requisites Section Component
 // ===========================================
 
@@ -950,7 +920,7 @@ export default function CourseEditorPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentSection, setCurrentSection] = useState('basic');
-  const [completedSections, setCompletedSections] = useState<Set<string>>(new Set());
+  const [completedSections] = useState<Set<string>>(new Set());
   const [aiPanelOpen, setAiPanelOpen] = useState(false); // Start closed on mobile
   const [compliancePanelOpen, setCompliancePanelOpen] = useState(false);
   const [commentPanelOpen, setCommentPanelOpen] = useState(false);
@@ -1536,7 +1506,6 @@ export default function CourseEditorPage() {
                     isOpen={compliancePanelOpen}
                     onClose={() => setCompliancePanelOpen(false)}
                     course={course}
-                    currentSection={currentSection}
                   />
                 )}
                 {commentPanelOpen && (

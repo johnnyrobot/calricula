@@ -16,9 +16,7 @@ import {
   AcademicCapIcon,
   BriefcaseIcon,
   MapPinIcon,
-  CalendarIcon,
 } from '@heroicons/react/24/outline';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
 import { LMIValidityIndicator } from './LMIValidityIndicator';
 import { Spinner } from '@/components/loading';
 import { useAuth } from '@/contexts/AuthContext';
@@ -63,7 +61,7 @@ interface ProjectionData {
   job_training?: string;
 }
 
-export interface LMIData {
+interface LMIData {
   soc_code?: string;
   occupation_title?: string;
   area?: string;
@@ -432,4 +430,3 @@ export function LMIDetailView({ lmiData, courseId, courseCode }: LMIDetailViewPr
   );
 }
 
-export default LMIDetailView;

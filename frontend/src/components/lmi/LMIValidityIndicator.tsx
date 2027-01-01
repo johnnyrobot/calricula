@@ -12,7 +12,7 @@ import {
   getValidityColorClass,
 } from '@/utils/lmiValidation';
 
-export type ValiditySize = 'sm' | 'md' | 'lg';
+type ValiditySize = 'sm' | 'md' | 'lg';
 
 export interface LMIValidityIndicatorProps {
   /** Date when LMI data was retrieved (ISO string or Date object) */
@@ -147,4 +147,3 @@ export const LMIValidityIndicator: React.FC<LMIValidityIndicatorProps> = ({
   );
 };
 
-export default LMIValidityIndicator;

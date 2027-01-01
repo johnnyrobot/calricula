@@ -28,7 +28,6 @@ interface AIAssistantPanelProps {
   onClose: () => void;
   course: CourseDetail | null;
   currentSection: string;
-  onApplySuggestion?: (type: string, content: string) => void;
 }
 
 interface ChatMessage extends AIMessage {
@@ -80,7 +79,6 @@ export function AIAssistantPanel({
   onClose,
   course,
   currentSection,
-  onApplySuggestion,
 }: AIAssistantPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -360,4 +358,3 @@ export function AIAssistantPanel({
   );
 }
 
-export default AIAssistantPanel;

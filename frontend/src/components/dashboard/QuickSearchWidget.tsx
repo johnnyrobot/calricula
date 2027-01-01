@@ -15,7 +15,7 @@ import {
   FolderIcon,
   ArrowPathIcon,
 } from '@heroicons/react/24/outline';
-import { api, CourseListItem, ProgramListItem, CourseStatus, ProgramStatus } from '@/lib/api';
+import { api, CourseListItem, ProgramListItem } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 
 // ===========================================
@@ -354,4 +354,3 @@ export const QuickSearchWidget: React.FC<QuickSearchWidgetProps> = ({
   );
 };
 
-export default QuickSearchWidget;

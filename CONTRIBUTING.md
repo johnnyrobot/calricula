@@ -21,7 +21,7 @@ See [`README.md`](./README.md) for a fuller overview.
 ```bash
 cd backend
 python3.11 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 # Postgres is required. Point DATABASE_URL at a local instance, e.g.:
 export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/calricula
 cp ../.env.example .env    # then fill in real values (never commit .env)

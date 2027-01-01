@@ -14,7 +14,6 @@ import {
   BuildingLibraryIcon,
   AcademicCapIcon,
   DocumentTextIcon,
-  ArrowDownTrayIcon,
   XMarkIcon,
   ClipboardDocumentListIcon,
 } from '@heroicons/react/24/outline';

@@ -20,14 +20,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = useState(false);
 
-  // Get system preference
-  // Academic theme is light-only ("dark parchment" is inauthentic to the
-  // register), so system preference always resolves to light.
-  const getSystemTheme = (): 'light' | 'dark' => 'light';
-
   // Apply theme to document. The academic redesign is light-only: the `dark`
   // class is never applied, regardless of the requested/stored preference.
-  const applyTheme = (_newTheme: Theme) => {
+  const applyTheme = () => {
     const root = document.documentElement;
     root.classList.remove('dark');
     setResolvedTheme('light');
@@ -41,7 +36,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch (error) {
       console.warn('Failed to save theme preference:', error);
     }
-    applyTheme(newTheme);
+    applyTheme();
   };
 
   // Toggle between light and dark (skipping system)
@@ -61,7 +56,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const initialTheme = savedTheme || 'light';
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is unavailable during SSR; theme is read post-mount to avoid a hydration mismatch
     setThemeState(initialTheme);
-    applyTheme(initialTheme);
+    applyTheme();
     setMounted(true);
   }, []);
 
@@ -72,7 +67,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleChange = () => {
-      applyTheme('system');
+      applyTheme();
     };
 
     mediaQuery.addEventListener('change', handleChange);

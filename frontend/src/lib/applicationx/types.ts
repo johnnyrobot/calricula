@@ -7,7 +7,7 @@
  * so the runtime schema exports from those files are intentionally omitted.
  */
 
-export type HostKind = 'calricula' | 'applicationx';
+type HostKind = 'calricula' | 'applicationx';
 
 export interface ProgramRef {
   source_app: 'calricula' | 'calipar';
@@ -24,7 +24,7 @@ export interface WorkspaceHostContext {
   context_id: string;
 }
 
-export type HostState =
+type HostState =
   | 'loading'
   | 'ready'
   | 'access_required'
@@ -34,7 +34,7 @@ export type HostState =
   | 'service_unavailable'
   | 'version_mismatch';
 
-export interface ResolvedContext {
+interface ResolvedContext {
   state: 'ready';
   workspace_id: string;
   workspace_title: string;
@@ -67,26 +67,3 @@ export interface WorkspaceHostAdapter {
   openStandalone(workspaceId: string): void;
 }
 
-export interface Citation {
-  evidence_id: string;
-  url: string | null;
-  locator: string | null;
-  source_period: string | null;
-  observed_at: string | null;
-}
-
-export interface ChatAnswer {
-  message_id: string;
-  answer: string;
-  route: string;
-  resolved_scope: Record<string, string>;
-  cards: Array<{
-    kind: 'course' | 'section' | 'pathway' | 'agreement' | 'resource' | 'employer' | 'evidence';
-    data: unknown;
-  }>;
-  citations: Citation[];
-  warnings: Array<{ code: string; source_id: string; message: string }>;
-  clarification: { slot: string; choices: string[] } | null;
-  completeness: 'complete' | 'partial' | 'unknown';
-  run_id: string;
-}
