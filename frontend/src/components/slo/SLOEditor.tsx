@@ -44,8 +44,6 @@ export interface SLOEditorProps {
   // Optional AI suggestion support
   onSuggestSLOs?: () => Promise<SLOItem[]>;
   isLoadingSuggestions?: boolean;
-  courseTitle?: string;
-  courseDescription?: string;
 }
 
 // ===========================================

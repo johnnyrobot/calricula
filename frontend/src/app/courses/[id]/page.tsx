@@ -673,7 +673,6 @@ export default function CourseDetailPage() {
             {/* Version History */}
             <VersionHistoryPanel
               courseId={course.id}
-              currentVersion={course.version}
             />
 
             {/* Workflow History */}

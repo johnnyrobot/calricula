@@ -29,7 +29,6 @@ import { api, CourseListItem, CourseStatus } from '@/lib/api';
 
 interface VersionHistoryPanelProps {
   courseId: string;
-  currentVersion?: number;
 }
 
 // =============================================================================

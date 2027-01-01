@@ -55,7 +55,6 @@ interface ComplianceAuditSidebarProps {
   isOpen: boolean;
   onClose: () => void;
   course: CourseDetail;
-  currentSection?: string;
 }
 
 // ===========================================

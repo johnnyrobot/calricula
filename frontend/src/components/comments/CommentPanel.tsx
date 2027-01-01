@@ -42,7 +42,6 @@ interface CommentPanelProps {
 
 interface CommentItemProps {
   comment: WorkflowComment;
-  currentUserId?: string;
   sectionLabels?: Record<string, string>;
   onResolve: (id: string) => void;
   onUnresolve: (id: string) => void;
@@ -169,7 +168,7 @@ export function CommentPanel({
   sectionLabels,
   onClose,
 }: CommentPanelProps) {
-  const { getToken, user } = useAuth();
+  const { getToken } = useAuth();
   const [comments, setComments] = useState<WorkflowComment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -392,7 +391,6 @@ export function CommentPanel({
             <CommentItem
               key={comment.id}
               comment={comment}
-              currentUserId={user?.id}
               sectionLabels={sectionLabels}
               onResolve={handleResolve}
               onUnresolve={handleUnresolve}

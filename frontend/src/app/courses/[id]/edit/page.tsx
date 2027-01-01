@@ -1506,7 +1506,6 @@ export default function CourseEditorPage() {
                     isOpen={compliancePanelOpen}
                     onClose={() => setCompliancePanelOpen(false)}
                     course={course}
-                    currentSection={currentSection}
                   />
                 )}
                 {commentPanelOpen && (
