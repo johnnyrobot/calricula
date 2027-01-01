@@ -66,51 +66,6 @@ const StatsCard: React.FC<StatsCardProps> = ({
 };
 
 // ===========================================
-// Quick Action Button Component
-// ===========================================
-
-interface QuickActionProps {
-  title: string;
-  description: string;
-  icon: React.ComponentType<{ className?: string }>;
-  href: string;
-  primary?: boolean;
-}
-
-const QuickAction: React.FC<QuickActionProps> = ({
-  title,
-  description,
-  icon: Icon,
-  href,
-  primary = false,
-}) => {
-  return (
-    <a
-      href={href}
-      className={`block p-4 rounded-lg border-2 border-dashed transition-all hover:border-solid ${
-        primary
-          ? 'border-luminous-300 dark:border-luminous-700 hover:border-luminous-500 hover:bg-luminous-50 dark:hover:bg-luminous-950'
-          : 'border-slate-300 dark:border-slate-600 hover:border-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
-      }`}
-    >
-      <div className="flex items-start gap-3">
-        <div className={`mt-1 ${primary ? 'text-luminous-600' : 'text-slate-500'}`}>
-          <Icon className="h-5 w-5" />
-        </div>
-        <div>
-          <h3 className={`font-medium ${primary ? 'text-luminous-700 dark:text-luminous-400' : 'text-slate-700 dark:text-slate-300'}`}>
-            {title}
-          </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            {description}
-          </p>
-        </div>
-      </div>
-    </a>
-  );
-};
-
-// ===========================================
 // Dashboard Page Component
 // ===========================================
 

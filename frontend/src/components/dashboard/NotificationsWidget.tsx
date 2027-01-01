@@ -8,7 +8,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
   BellIcon,
   ChevronDownIcon,
@@ -369,4 +368,3 @@ export const NotificationsWidget: React.FC<NotificationsWidgetProps> = ({
   );
 };
 
-export default NotificationsWidget;

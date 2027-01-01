@@ -5,5 +5,4 @@
  */
 
 export { AIAssistantPanel } from './AIAssistantPanel';
-export { AIInsightCard, AIInsightCompact } from './AIInsightCard';
-export type { AIInsightCardProps, AIInsightCompactProps } from './AIInsightCard';
+export { AIInsightCard } from './AIInsightCard';

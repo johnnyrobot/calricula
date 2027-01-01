@@ -107,4 +107,3 @@ export function useApplicationXStatus(): UseApplicationXStatusResult {
   return { status, loading };
 }
 
-export default useApplicationXStatus;

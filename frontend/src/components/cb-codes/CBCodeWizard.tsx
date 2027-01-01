@@ -555,80 +555,6 @@ function LockedQuestionCard({ question, currentValue, adoptedCCN }: LockedQuesti
   );
 }
 
-interface SummaryViewProps {
-  cbCodes: CBCodes;
-  questions: WizardQuestion[];
-  onEdit: (questionIndex: number) => void;
-}
-
-function SummaryView({ cbCodes, questions, onEdit }: SummaryViewProps) {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
-          CB Code Summary
-        </h3>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Review your selections below. Click any item to edit.
-        </p>
-      </div>
-
-      <div className="space-y-3">
-        {questions.map((question, index) => {
-          const selectedValue = cbCodes[question.cbCode];
-          const selectedOption = question.options.find(
-            (opt) => opt.value === selectedValue
-          );
-
-          return (
-            <button
-              key={question.id}
-              onClick={() => onEdit(index)}
-              className="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left"
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                  <CheckCircleIcon className="h-5 w-5 text-green-600 dark:text-green-400" />
-                </div>
-                <div>
-                  <span className="text-sm text-slate-500 dark:text-slate-400">
-                    {question.cbCode.toUpperCase()}
-                  </span>
-                  <p className="font-medium text-slate-900 dark:text-white">
-                    {selectedOption?.label || 'Not set'}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-mono px-2 py-1 rounded bg-luminous-100 dark:bg-luminous-900/30 text-luminous-700 dark:text-luminous-300">
-                  {selectedValue || '-'}
-                </span>
-                <ChevronRightIcon className="h-5 w-5 text-slate-400" />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Additional CB Codes Info */}
-      <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-xl">
-        <h4 className="font-medium text-slate-900 dark:text-white mb-2">
-          Additional CB Codes
-        </h4>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-          The following CB codes are typically set automatically or by administrators:
-        </p>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="text-slate-600 dark:text-slate-400">CB01: Department Code</div>
-          <div className="text-slate-600 dark:text-slate-400">CB02: Credit Status</div>
-          <div className="text-slate-600 dark:text-slate-400">CB03: TOP Code</div>
-          <div className="text-slate-600 dark:text-slate-400">CB13: Ed Assistance Class</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ===========================================
 // Summary View with CCN Status (CUR-222)
 // ===========================================
@@ -875,13 +801,6 @@ export function CBCodeWizard({
     }
   }, [currentStep, activeQuestions.length]);
 
-  const handlePrevious = useCallback(() => {
-    if (showSummary) {
-      setShowSummary(false);
-    } else if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
-  }, [currentStep, showSummary]);
 
   const handleEditFromSummary = useCallback((index: number) => {
     setCurrentStep(index);
@@ -1071,4 +990,3 @@ export function CBCodeWizard({
   );
 }
 
-export default CBCodeWizard;

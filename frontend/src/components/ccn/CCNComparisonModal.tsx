@@ -27,7 +27,7 @@ import { CheckBadgeIcon, SparklesIcon } from '@heroicons/react/24/solid';
 // Types
 // ===========================================
 
-export interface CCNStandard {
+interface CCNStandard {
   ccn_code: string;
   discipline: string;
   title: string;
@@ -37,21 +37,21 @@ export interface CCNStandard {
   content_requirements?: string[];
 }
 
-export interface CourseSLO {
+interface CourseSLO {
   id: string;
   sequence: number;
   text: string;
   blooms_level?: string;
 }
 
-export interface CourseContent {
+interface CourseContent {
   id: string;
   sequence: number;
   title: string;
   hours?: number;
 }
 
-export interface CourseData {
+interface CourseData {
   id: string;
   subject_code: string;
   course_number: string;
@@ -548,4 +548,3 @@ export function CCNComparisonModal({
   );
 }
 
-export default CCNComparisonModal;

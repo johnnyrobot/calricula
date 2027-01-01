@@ -94,7 +94,7 @@ export function notConfigured(): Response {
 /** The resource keys `GET /api/auth/token?resource=` and `AuthContext.getToken()` accept. */
 export type ResourceKey = 'calricula' | 'applicationx';
 
-export type ResourceLookupError = 'unknown_resource' | 'resource_not_configured';
+type ResourceLookupError = 'unknown_resource' | 'resource_not_configured';
 
 export type ResourceLookup =
   | { ok: true; indicator: string }

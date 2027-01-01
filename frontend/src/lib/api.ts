@@ -12,7 +12,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001';
 // Types
 // =============================================================================
 
-export interface Department {
+interface Department {
   id: string;
   name: string;
   code: string;
@@ -68,7 +68,7 @@ export interface ContentItem {
 export type RequisiteType = 'Prerequisite' | 'Corequisite' | 'Advisory';
 
 // Title 5 § 55003 compliance validation types
-export type RequisiteValidationType =
+type RequisiteValidationType =
   | 'ContentReview'   // Skills/knowledge from prerequisite directly apply
   | 'Statutory'       // Required by law
   | 'Sequential'      // Part of course sequence
@@ -76,7 +76,7 @@ export type RequisiteValidationType =
   | 'Recency'         // Knowledge currency
   | 'Other';          // Other validation method
 
-export interface RequisiteCourseInfo {
+interface RequisiteCourseInfo {
   id: string;
   subject_code: string;
   course_number: string;
@@ -148,7 +148,7 @@ export interface CourseDetail {
   requisites: RequisiteItem[];
 }
 
-export interface CourseCreateData {
+interface CourseCreateData {
   subject_code: string;
   course_number: string;
   title: string;
@@ -206,7 +206,7 @@ export interface CourseUpdateData {
   lmi_retrieved_at?: string | null;
 }
 
-export interface CourseDuplicateResponse {
+interface CourseDuplicateResponse {
   id: string;
   subject_code: string;
   course_number: string;
@@ -228,20 +228,16 @@ export interface CourseSearchItem {
   department_code: string | null;
 }
 
-export interface CourseSearchResponse {
+interface CourseSearchResponse {
   items: CourseSearchItem[];
   total: number;
-}
-
-export interface APIError {
-  detail: string;
 }
 
 // =============================================================================
 // Approval Types
 // =============================================================================
 
-export interface SubmitterInfo {
+interface SubmitterInfo {
   id: string;
   full_name: string;
   email: string;
@@ -260,7 +256,7 @@ export interface ApprovalQueueItem {
   updated_at: string;
 }
 
-export interface ApprovalQueueResponse {
+interface ApprovalQueueResponse {
   items: ApprovalQueueItem[];
   total: number;
   page: number;
@@ -279,7 +275,7 @@ export interface StatusTransitionRequest {
   comment?: string;
 }
 
-export interface StatusTransitionResponse {
+interface StatusTransitionResponse {
   id: string;
   old_status: CourseStatus;
   new_status: CourseStatus;
@@ -288,7 +284,7 @@ export interface StatusTransitionResponse {
   changed_at: string;
 }
 
-export interface WorkflowHistoryUser {
+interface WorkflowHistoryUser {
   id: string;
   email: string;
   full_name: string;
@@ -307,12 +303,7 @@ export interface WorkflowHistoryItem {
   created_at: string;
 }
 
-// Legacy alias for backward compatibility
-export interface WorkflowHistoryResponse {
-  items: WorkflowHistoryItem[];
-}
-
-export interface DepartmentItem {
+interface DepartmentItem {
   id: string;
   code: string;
   name: string;
@@ -325,7 +316,7 @@ export interface DepartmentListResponse {
   total: number;
 }
 
-export interface DepartmentCourseItem {
+interface DepartmentCourseItem {
   id: string;
   subject_code: string;
   course_number: string;
@@ -336,7 +327,7 @@ export interface DepartmentCourseItem {
   updated_at: string;
 }
 
-export interface DepartmentCoursesResponse {
+interface DepartmentCoursesResponse {
   items: DepartmentCourseItem[];
   total: number;
   page: number;
@@ -402,7 +393,7 @@ export interface ProgramDetail {
   courses: CourseInProgram[];
 }
 
-export interface ProgramCreateData {
+interface ProgramCreateData {
   title: string;
   type: ProgramType;
   department_id: string;
@@ -412,7 +403,7 @@ export interface ProgramCreateData {
   cip_code?: string;
 }
 
-export interface ProgramUpdateData {
+interface ProgramUpdateData {
   title?: string;
   type?: ProgramType;
   catalog_description?: string;
@@ -447,14 +438,14 @@ export interface DashboardActivityItem {
   actor_name: string | null;
 }
 
-export interface DashboardActivityResponse {
+interface DashboardActivityResponse {
   items: DashboardActivityItem[];
   total: number;
   has_more: boolean;
 }
 
 export type StaleItemUrgency = 'warning' | 'critical';
-export type StaleItemCategory = 'stale_draft' | 'stale_review';
+type StaleItemCategory = 'stale_draft' | 'stale_review';
 
 export interface StaleItem {
   id: string;
@@ -1350,7 +1341,7 @@ export interface AIResponse {
   error?: string;
 }
 
-export interface ContentOutlineTopic {
+interface ContentOutlineTopic {
   sequence: number;
   title: string;
   description: string;
@@ -1359,7 +1350,7 @@ export interface ContentOutlineTopic {
   subtopics: string[];
 }
 
-export interface ContentOutlineResponse {
+interface ContentOutlineResponse {
   topics: ContentOutlineTopic[];
   total_hours: number;
   raw_text?: string;
@@ -1367,7 +1358,7 @@ export interface ContentOutlineResponse {
   error?: string;
 }
 
-export interface TOPCodeSuggestion {
+interface TOPCodeSuggestion {
   code: string;
   title: string;
   is_vocational: boolean;
@@ -1375,21 +1366,21 @@ export interface TOPCodeSuggestion {
   explanation: string;
 }
 
-export interface TOPCodeSuggestionResponse {
+interface TOPCodeSuggestionResponse {
   suggestions: TOPCodeSuggestion[];
   raw_text?: string;
   success: boolean;
   error?: string;
 }
 
-export interface ProgramCourseForNarrative {
+interface ProgramCourseForNarrative {
   subject_code: string;
   course_number: string;
   title: string;
   units: number;
 }
 
-export interface ProgramNarrativeRequest {
+interface ProgramNarrativeRequest {
   program_title: string;
   program_type: string;
   total_units: number;
@@ -1416,7 +1407,7 @@ export interface ProgramNarrativeResponse {
 
 export type EntityType = 'Course' | 'Program';
 
-export interface CommentUser {
+interface CommentUser {
   id: string;
   email: string;
   full_name: string;
@@ -1435,7 +1426,7 @@ export interface WorkflowComment {
   created_at: string;
 }
 
-export interface CommentListResponse {
+interface CommentListResponse {
   items: WorkflowComment[];
   total: number;
   page: number;
@@ -1443,7 +1434,7 @@ export interface CommentListResponse {
   pages: number;
 }
 
-export interface CreateCommentData {
+interface CreateCommentData {
   entity_type: EntityType;
   entity_id: string;
   section?: string;
@@ -1535,14 +1526,14 @@ export interface DocumentUploadResponse {
   message: string;
 }
 
-export interface DocumentListResponse {
+interface DocumentListResponse {
   documents: RAGDocument[];
   total: number;
   page: number;
   page_size: number;
 }
 
-export interface DocumentStatusResponse {
+interface DocumentStatusResponse {
   id: string;
   filename: string;
   indexing_status: IndexingStatus;
@@ -1581,7 +1572,7 @@ export interface Notification {
   read_at: string | null;
 }
 
-export interface NotificationCounts {
+interface NotificationCounts {
   total: number;
   unread: number;
 }
@@ -1625,7 +1616,7 @@ export interface CrossListingValidationResponse {
   summary: string;
 }
 
-export interface SLOComparisonItem {
+interface SLOComparisonItem {
   sequence: number;
   primary_text: string;
   cross_listed_text: string | null;
@@ -1634,7 +1625,7 @@ export interface SLOComparisonItem {
   matches: boolean;
 }
 
-export interface ContentComparisonItem {
+interface ContentComparisonItem {
   sequence: number;
   primary_topic: string;
   cross_listed_topic: string | null;
@@ -1654,7 +1645,7 @@ export interface DetailedComparisonResponse {
   overall_valid: boolean;
 }
 
-export interface CrossListingSyncResponse {
+interface CrossListingSyncResponse {
   success: boolean;
   message: string;
   slos_synced: number;

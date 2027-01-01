@@ -6,7 +6,7 @@
 // Displays full program details including courses organized by requirement type
 
 import { useState, useEffect, useCallback } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowLeftIcon,
@@ -14,7 +14,6 @@ import {
   AcademicCapIcon,
   DocumentTextIcon,
   ClockIcon,
-  UserIcon,
   ExclamationTriangleIcon,
   DocumentArrowDownIcon,
   SparklesIcon,
@@ -178,7 +177,6 @@ const LoadingSkeleton: React.FC = () => (
 
 export default function ProgramDetailPage() {
   const params = useParams();
-  const router = useRouter();
   const { getToken, user } = useAuth();
   const toast = useToast();
   const { status: axStatus } = useApplicationXStatus();

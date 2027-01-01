@@ -15,15 +15,13 @@ import {
   ArrowTopRightOnSquareIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import {
-  CheckBadgeIcon as CheckBadgeSolidIcon,
-} from '@heroicons/react/24/solid';
+import { CheckBadgeIcon as CheckBadgeSolidIcon } from '@heroicons/react/24/solid';
 
 // ===========================================
 // Types
 // ===========================================
 
-export type CCNAlignmentStatus = 'aligned' | 'potential' | 'none';
+type CCNAlignmentStatus = 'aligned' | 'potential' | 'none';
 
 export interface CCNStandard {
   ccn_code: string;
@@ -422,4 +420,3 @@ export function CCNAlignmentBadgeCompact({
   );
 }
 
-export default CCNAlignmentBadge;

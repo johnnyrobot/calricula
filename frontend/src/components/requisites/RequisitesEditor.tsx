@@ -15,7 +15,6 @@ import {
   MagnifyingGlassIcon,
   XMarkIcon,
   CheckCircleIcon,
-  ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 import { CheckCircleIcon as CheckCircleSolidIcon } from '@heroicons/react/24/solid';
 import { useAuth } from '@/contexts/AuthContext';
@@ -25,7 +24,6 @@ import {
   RequisiteType,
   CourseSearchItem,
   SLOItem,
-  CourseDetail,
 } from '@/lib/api';
 
 // ===========================================
@@ -611,8 +609,6 @@ function RequisiteCard({
     requisite.content_review || ''
   );
   const [showContentReviewModal, setShowContentReviewModal] = useState(false);
-
-  const typeConfig = REQUISITE_TYPES.find((t) => t.value === requisite.type);
 
   const typeColors: Record<RequisiteType, string> = {
     Prerequisite: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',

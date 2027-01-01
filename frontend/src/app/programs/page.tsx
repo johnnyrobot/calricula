@@ -13,14 +13,13 @@ import {
   FunnelIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  FolderIcon,
   AcademicCapIcon,
 } from '@heroicons/react/24/outline';
 import { PageShell } from '@/components/layout';
 import { ProgramCardSkeleton } from '@/components/loading';
 import { EmptyProgramsState } from '@/components/empty-state';
 import { useAuth } from '@/contexts/AuthContext';
-import { api, ProgramListItem, ProgramListResponse, ProgramStatus, ProgramType } from '@/lib/api';
+import { api, ProgramListItem, ProgramStatus, ProgramType } from '@/lib/api';
 
 // ===========================================
 // Status Badge Component

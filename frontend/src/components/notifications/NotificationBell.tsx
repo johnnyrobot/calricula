@@ -11,8 +11,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   BellIcon,
-  CheckIcon,
-  XMarkIcon,
   DocumentTextIcon,
   FolderIcon,
   ChatBubbleLeftIcon,

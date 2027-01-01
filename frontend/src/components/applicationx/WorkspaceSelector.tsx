@@ -25,4 +25,3 @@ export function WorkspaceSelector() {
   );
 }
 
-export default WorkspaceSelector;

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { Toast, ToastContainer } from './Toast';
+import { ToastContainer } from './Toast';
 
 // Toast types
 export type ToastType = 'success' | 'error' | 'warning' | 'info';

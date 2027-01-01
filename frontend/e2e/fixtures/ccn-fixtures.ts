@@ -115,7 +115,7 @@ export async function loginAsUser(
 /**
  * Helper to navigate to course editor
  */
-export async function navigateToCourseEditor(
+async function navigateToCourseEditor(
   page: Page,
   courseId: string
 ): Promise<void> {

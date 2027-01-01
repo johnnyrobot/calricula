@@ -5,7 +5,7 @@
 // ===========================================
 // Provides the main app shell with gradient sidebar navigation
 
-import React, { useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { useState, useEffect, ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {

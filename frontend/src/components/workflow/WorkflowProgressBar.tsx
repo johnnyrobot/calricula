@@ -16,7 +16,6 @@ import {
   ShieldCheckIcon,
 } from '@heroicons/react/24/solid';
 import {
-  CheckCircleIcon as CheckCircleOutline,
   PencilSquareIcon as PencilSquareOutline,
   UserGroupIcon as UserGroupOutline,
   ClipboardDocumentCheckIcon as ClipboardDocumentCheckOutline,
@@ -351,4 +350,3 @@ export function WorkflowProgressBarCompact({
   );
 }
 
-export default WorkflowProgressBar;

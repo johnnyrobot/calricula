@@ -51,4 +51,3 @@ export function ContextBanner({ campusLabel, programTitle, revisionLabel, standa
   );
 }
 
-export default ContextBanner;

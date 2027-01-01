@@ -21,7 +21,7 @@ import {
   MagnifyingGlassIcon,
 } from '@heroicons/react/24/outline';
 import { CheckBadgeIcon, SparklesIcon } from '@heroicons/react/24/solid';
-import { CourseDetail, CourseStatus, api } from '@/lib/api';
+import { CourseDetail } from '@/lib/api';
 import { CCNComparisonModal } from '@/components/ccn';
 
 // ===========================================

@@ -7,7 +7,7 @@
 // with drag-and-drop organization and real-time unit calculation
 
 import { useState, useEffect, useCallback } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowLeftIcon,
@@ -18,7 +18,6 @@ import {
   CheckIcon,
   ExclamationTriangleIcon,
   AcademicCapIcon,
-  DocumentTextIcon,
   Bars3Icon,
 } from '@heroicons/react/24/outline';
 import { PageShell } from '@/components/layout';
@@ -28,7 +27,6 @@ import {
   ProgramDetail,
   CourseInProgram,
   CourseListItem,
-  ProgramType,
 } from '@/lib/api';
 import { invalidateProgramCache } from '@/lib/swr';
 
@@ -366,7 +364,6 @@ const ProgramSection: React.FC<ProgramSectionProps> = ({
 
 export default function ProgramBuilderPage() {
   const params = useParams();
-  const router = useRouter();
   const { getToken, user } = useAuth();
   const programId = params.id as string;
 
@@ -374,7 +371,6 @@ export default function ProgramBuilderPage() {
   const [program, setProgram] = useState<ProgramDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
   const [addingSection, setAddingSection] = useState<RequirementType | null>(null);
   const [removingCourseId, setRemovingCourseId] = useState<string | null>(null);
 

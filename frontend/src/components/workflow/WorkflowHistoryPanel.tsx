@@ -137,11 +137,9 @@ function RoleBadge({ role }: { role: string }) {
 
 function TimelineItem({
   item,
-  isFirst,
   isLast,
 }: {
   item: WorkflowHistoryItem;
-  isFirst: boolean;
   isLast: boolean;
 }) {
   const isApproval = item.to_status === 'Approved';
@@ -331,7 +329,6 @@ export function WorkflowHistoryPanel({
                 <li key={item.id}>
                   <TimelineItem
                     item={item}
-                    isFirst={idx === 0}
                     isLast={idx === history.length - 1}
                   />
                 </li>
@@ -353,4 +350,3 @@ export function WorkflowHistoryPanel({
   );
 }
 
-export default WorkflowHistoryPanel;

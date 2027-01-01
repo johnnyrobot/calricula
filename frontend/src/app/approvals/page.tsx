@@ -7,7 +7,6 @@
 // Role-based: only visible to reviewers (CurriculumChair, ArticulationOfficer, Admin)
 
 import { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   CheckCircleIcon,
@@ -254,7 +253,6 @@ function ReadOnlyNotice() {
 // ===========================================
 
 export default function ApprovalsPage() {
-  const router = useRouter();
   const { user, getToken, loading: authLoading } = useAuth();
 
   const [activeTab, setActiveTab] = useState<TabType>('my_review');

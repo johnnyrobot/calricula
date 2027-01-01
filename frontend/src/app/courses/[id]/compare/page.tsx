@@ -8,7 +8,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowLeftIcon,
@@ -349,7 +349,6 @@ function VersionSelector({
 
 export default function CourseComparePage() {
   const params = useParams();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const { user, getToken, isAuthenticated } = useAuth();
 

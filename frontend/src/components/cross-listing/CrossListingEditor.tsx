@@ -29,7 +29,6 @@ import {
   CrossListedCourseInfo,
   CrossListingValidationResponse,
   DetailedComparisonResponse,
-  ValidationIssue,
 } from '@/lib/api';
 
 // ===========================================
@@ -889,4 +888,3 @@ export function CrossListingEditor({ courseId, readOnly = false }: CrossListingE
   );
 }
 
-export default CrossListingEditor;

@@ -52,14 +52,6 @@ export interface SLOEditorProps {
 // Helper Functions
 // ===========================================
 
-// Get Bloom's level number from level name (e.g., "Analyze" -> 4)
-function getBloomsLevelNumber(levelName: string): number | undefined {
-  const level = BLOOMS_LEVELS.find(
-    (l) => l.name.toLowerCase() === levelName.toLowerCase()
-  );
-  return level?.level;
-}
-
 // Get Bloom's level object from level name
 function getBloomsLevel(levelName: string): BloomsLevel | undefined {
   return BLOOMS_LEVELS.find(
@@ -104,7 +96,7 @@ function detectWeakVerbs(text: string): WeakVerbDetection {
 
     if (match) {
       // Find suggested alternatives based on context
-      const suggestions = getSuggestedAlternatives(weakVerb, text);
+      const suggestions = getSuggestedAlternatives(weakVerb);
       return {
         found: true,
         weakVerb: weakVerb,
@@ -124,8 +116,7 @@ function detectWeakVerbs(text: string): WeakVerbDetection {
 
 // Get suggested strong verbs as alternatives
 function getSuggestedAlternatives(
-  weakVerb: string,
-  context: string
+  weakVerb: string
 ): Array<{ verb: string; level: BloomsLevel }> {
   // Map weak verbs to appropriate Bloom's levels
   const verbToLevelMapping: Record<string, number[]> = {
@@ -448,8 +439,6 @@ export function SLOEditor({
   minSLOs = 3,
   onSuggestSLOs,
   isLoadingSuggestions = false,
-  courseTitle,
-  courseDescription,
 }: SLOEditorProps) {
   // State for delete confirmation dialog
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
@@ -789,4 +778,3 @@ export function SLOEditor({
   );
 }
 
-export default SLOEditor;

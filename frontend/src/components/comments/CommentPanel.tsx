@@ -51,13 +51,11 @@ interface CommentItemProps {
 
 function CommentItem({
   comment,
-  currentUserId,
   sectionLabels,
   onResolve,
   onUnresolve,
   isResolving,
 }: CommentItemProps) {
-  const isOwnComment = currentUserId === comment.user_id;
   const sectionLabel = comment.section && sectionLabels
     ? sectionLabels[comment.section] || comment.section
     : comment.section;
@@ -442,4 +440,3 @@ export function CommentPanel({
   );
 }
 
-export default CommentPanel;

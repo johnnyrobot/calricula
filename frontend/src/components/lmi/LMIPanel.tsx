@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   ChartBarIcon,
   MagnifyingGlassIcon,
@@ -11,7 +11,6 @@ import {
 } from '@heroicons/react/24/outline';
 import { CurrencyDollarIcon, UserGroupIcon } from '@heroicons/react/24/solid';
 import { useToast } from '@/components/toast';
-import { FieldLabel, HelpText } from '@/components/ui';
 import { Spinner } from '@/components/loading';
 import { LMINarrativeEditor } from './LMINarrativeEditor';
 
@@ -472,7 +471,6 @@ export function LMIPanel({
 
   // Attached state
   const status = getDataRecencyStatus(lmiData.retrieved_at);
-  const statusColor = status === 'valid' ? 'green' : status === 'warning' ? 'yellow' : 'red';
 
   return (
     <div className="space-y-4">

@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CCNNonMatchForm, CCN_REASON_OPTIONS } from '../CCNNonMatchForm';
 
@@ -222,7 +222,6 @@ describe('CCNNonMatchForm', () => {
     });
 
     it('does not submit if form is invalid', async () => {
-      const user = userEvent.setup();
       render(<CCNNonMatchForm onSubmit={mockOnSubmit} onBack={mockOnBack} />);
 
       // Try to submit without selecting reason or entering text

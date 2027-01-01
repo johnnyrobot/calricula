@@ -17,9 +17,9 @@ import {
 import { subscribeSSE } from './sse';
 import type { HostResolution, ProgramRef, WorkspaceEvent, WorkspaceHostAdapter, WorkspaceHostContext } from './types';
 
-export type GetToken = (resource?: 'calricula' | 'applicationx') => Promise<string | null>;
+type GetToken = (resource?: 'calricula' | 'applicationx') => Promise<string | null>;
 
-export interface RouterLike {
+interface RouterLike {
   push(href: string): void;
 }
 
