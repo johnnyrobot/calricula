@@ -19,7 +19,7 @@ A traditional academic "catalog of record" interface — parchment ground, a dee
 - **Approval Workflows**: Role-based review process (Faculty → Department → Committee → Articulation → Approved)
 - **Program Management**: Degree and certificate program builder with 60-unit limit validation
 - **Labor Market Data**: BLS integration with occupational wages, employment projections, and county employment data
-- **Academic "Catalog of Record" Design**: Traditional collegiate interface — parchment ground, navy crest, gold rules, and ruled data tables (light-only, WCAG 2.2 AA)
+- **Academic "Catalog of Record" Design**: Traditional collegiate interface — parchment ground, navy crest, gold rules, and ruled data tables (light-only, designed toward WCAG 2.2 AA; no conformance report is published)
 
 ## Tech Stack
 
