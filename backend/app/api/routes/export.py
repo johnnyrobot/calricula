@@ -1086,7 +1086,7 @@ def _generate_public_html(data: dict) -> str:
     if data["units"]["isVariable"]:
         units_display = f"{esc(data['units']['minimum'])}-{esc(data['units']['maximum'])}"
 
-    html = f"""<!DOCTYPE html>
+    page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1221,4 +1221,4 @@ def _generate_public_html(data: dict) -> str:
 </body>
 </html>"""
 
-    return html
+    return page

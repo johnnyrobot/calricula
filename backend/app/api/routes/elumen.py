@@ -16,8 +16,6 @@ from app.services.elumen_client import (
     SynceLumenClient,
     CourseResponse,
     ProgramResponse,
-    TenantResponse,
-    TENANT_ABBREV_MAP,
 )
 
 

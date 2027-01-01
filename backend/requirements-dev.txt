@@ -9,6 +9,7 @@ pytest-cov==7.1.0  # coverage gate enforced via pytest.ini addopts (--cov-fail-u
 black==24.1.0
 isort==5.13.2
 mypy==1.8.0
+ruff==0.17.8
 
 # PDF Parsing
 PyMuPDF==1.24.0  # PDF parsing for CCN template extraction

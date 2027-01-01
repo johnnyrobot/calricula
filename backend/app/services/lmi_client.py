@@ -14,9 +14,9 @@ distinguished by the "Wage Type" field. This client fetches hourly wage rows
 and calculates annual wages (hourly * 2080 hours).
 """
 
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Any
 import httpx
-from pydantic import ConfigDict, BaseModel, Field
+from pydantic import ConfigDict, BaseModel
 
 # API Configuration
 CKAN_BASE_URL = "https://data.ca.gov/api/3/action"

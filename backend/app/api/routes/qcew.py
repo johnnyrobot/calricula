@@ -17,7 +17,6 @@ from app.services.qcew_client import (
     AreaInfo,
     IndustryInfo,
     QCEW_AREAS,
-    KEY_INDUSTRIES,
 )
 
 router = APIRouter()

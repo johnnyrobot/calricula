@@ -4,14 +4,10 @@ Reference data models: TOP codes, CCN standards, cross-listings, colleges.
 
 import uuid
 from datetime import datetime
-from typing import Optional, List, Dict, Any, TYPE_CHECKING
+from typing import Optional, List
 
 from sqlmodel import Field, SQLModel, Column
 from sqlalchemy import JSON
-
-if TYPE_CHECKING:
-    from app.models.course import Course
-
 
 # =============================================================================
 # College/Institution

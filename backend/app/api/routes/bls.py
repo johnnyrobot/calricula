@@ -9,9 +9,9 @@ Endpoints for accessing U.S. Bureau of Labor Statistics data including:
 - Custom series queries
 """
 
-from typing import List, Optional, Dict
+from typing import List, Optional
 from fastapi import APIRouter, Query, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.services.bls_client import (
     BLSClient,
@@ -23,9 +23,7 @@ from app.services.bls_client import (
     OES_AREAS,
 )
 from app.services.soc_occupations import (
-    SOCOccupation,
     search_occupations,
-    get_occupation_by_code,
     MAJOR_GROUPS,
 )
 from app.services.occupation_projections import (

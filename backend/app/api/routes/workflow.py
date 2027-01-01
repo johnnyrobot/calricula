@@ -19,12 +19,8 @@ from app.core.deps import get_current_user, require_admin
 from app.models.user import User, UserRole
 from app.models.workflow import (
     Comment,
-    CommentCreate,
-    CommentRead,
-    CommentUpdate,
     EntityType,
     WorkflowHistory,
-    WorkflowHistoryRead,
 )
 
 router = APIRouter()

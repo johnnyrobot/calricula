@@ -8,7 +8,7 @@ It configures CORS, routes, and provides health check endpoints.
 from contextlib import asynccontextmanager
 from datetime import datetime
 
-from fastapi import FastAPI, Depends, Request
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
@@ -16,7 +16,7 @@ from sqlmodel import Session, text
 from slowapi.errors import RateLimitExceeded
 
 from app.core.config import settings
-from app.core.database import get_session, engine, get_pool_status
+from app.core.database import get_session, get_pool_status
 from app.core.logging import configure_logging, get_request_id
 from app.core.rate_limiter import limiter, rate_limit_exceeded_handler
 
