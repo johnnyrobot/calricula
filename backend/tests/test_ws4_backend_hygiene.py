@@ -184,9 +184,9 @@ def test_production_allows_flags_off():
         ENVIRONMENT="production",
         AUTH_DEV_MODE=False,
         DEMO_MODE=False,
-        ALLOWED_HOSTS=["calricula.com", "api.calricula.com"],
+        ALLOWED_HOSTS=["calricula.example.com", "api.calricula.example.com"],
         OIDC_ISSUER="https://tenant.logto.app/oidc",
-        OIDC_AUDIENCE="https://api.calricula.com",
+        OIDC_AUDIENCE="https://api.calricula.example.com",
         OIDC_CLIENT_ID="calricula-web-app",
     )
     assert s.ENVIRONMENT == "production"
@@ -252,12 +252,12 @@ def test_production_allows_real_allowed_hosts():
         ENVIRONMENT="production",
         AUTH_DEV_MODE=False,
         DEMO_MODE=False,
-        ALLOWED_HOSTS=["calricula.com", "api.calricula.com"],
+        ALLOWED_HOSTS=["calricula.example.com", "api.calricula.example.com"],
         OIDC_ISSUER="https://tenant.logto.app/oidc",
-        OIDC_AUDIENCE="https://api.calricula.com",
+        OIDC_AUDIENCE="https://api.calricula.example.com",
         OIDC_CLIENT_ID="calricula-web-app",
     )
-    assert s.ALLOWED_HOSTS == ["calricula.com", "api.calricula.com"]
+    assert s.ALLOWED_HOSTS == ["calricula.example.com", "api.calricula.example.com"]
 
 
 # --- OIDC fail-closed guard (ADR-0001 Logto migration) -----------------------
@@ -271,7 +271,7 @@ def test_production_rejects_missing_oidc_settings():
             ENVIRONMENT="production",
             AUTH_DEV_MODE=False,
             DEMO_MODE=False,
-            ALLOWED_HOSTS=["calricula.com"],
+            ALLOWED_HOSTS=["calricula.example.com"],
         )
     msg = str(exc.value)
     assert "OIDC_ISSUER" in msg and "OIDC_AUDIENCE" in msg and "OIDC_CLIENT_ID" in msg
@@ -285,7 +285,7 @@ def test_production_rejects_partial_oidc_settings():
             ENVIRONMENT="production",
             AUTH_DEV_MODE=False,
             DEMO_MODE=False,
-            ALLOWED_HOSTS=["calricula.com"],
+            ALLOWED_HOSTS=["calricula.example.com"],
             OIDC_ISSUER="https://tenant.logto.app/oidc",
         )
     msg = str(exc.value)
@@ -302,7 +302,7 @@ def test_production_rejects_audience_equal_to_client_id():
             ENVIRONMENT="production",
             AUTH_DEV_MODE=False,
             DEMO_MODE=False,
-            ALLOWED_HOSTS=["calricula.com"],
+            ALLOWED_HOSTS=["calricula.example.com"],
             OIDC_ISSUER="https://tenant.logto.app/oidc",
             OIDC_AUDIENCE="calricula-web-app",
             OIDC_CLIENT_ID="calricula-web-app",
@@ -317,9 +317,9 @@ def test_production_accepts_distinct_audience_and_client_id():
         ENVIRONMENT="production",
         AUTH_DEV_MODE=False,
         DEMO_MODE=False,
-        ALLOWED_HOSTS=["calricula.com"],
+        ALLOWED_HOSTS=["calricula.example.com"],
         OIDC_ISSUER="https://tenant.logto.app/oidc",
-        OIDC_AUDIENCE="https://api.calricula.com",
+        OIDC_AUDIENCE="https://api.calricula.example.com",
         OIDC_CLIENT_ID="calricula-web-app",
     )
     assert s.OIDC_AUDIENCE != s.OIDC_CLIENT_ID

@@ -9,22 +9,22 @@ import { test as base, Page } from '@playwright/test';
 // Test user credentials (for dev mode or test environment)
 export const TEST_USERS = {
   faculty: {
-    email: 'faculty@calricula.com',
+    email: 'faculty@calricula.example.com',
     password: 'Test123!',
     role: 'Faculty',
   },
   chair: {
-    email: 'chair@calricula.com',
+    email: 'chair@calricula.example.com',
     password: 'Test123!',
     role: 'CurriculumChair',
   },
   articulation: {
-    email: 'articulation@calricula.com',
+    email: 'articulation@calricula.example.com',
     password: 'Test123!',
     role: 'ArticulationOfficer',
   },
   admin: {
-    email: 'admin@calricula.com',
+    email: 'admin@calricula.example.com',
     password: 'Test123!',
     role: 'Admin',
   },

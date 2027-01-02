@@ -8,7 +8,7 @@ import uuid
 
 
 def _user(role=UserRole.FACULTY):
-    return User(id=uuid.uuid4(), email="faculty@calricula.com", full_name="F", role=role, auth_subject="test_faculty_001", auth_issuer="dev")
+    return User(id=uuid.uuid4(), email="faculty@calricula.example.com", full_name="F", role=role, auth_subject="test_faculty_001", auth_issuer="dev")
 
 
 @pytest.fixture

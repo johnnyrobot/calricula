@@ -41,13 +41,13 @@ class AuthError(Exception):
 # seeded account rather than provisioning a new one. This is the single source
 # of truth for the dev bypass; the frontend AuthContext sends these strings.
 _DEV_TOKEN_MAP = {
-    "dev-demo-001": {"sub": "test_demo_001", "email": "demo@calricula.com"},
-    "dev-faculty-001": {"sub": "test_faculty_001", "email": "faculty@calricula.com"},
-    "dev-faculty-002": {"sub": "test_faculty_002", "email": "faculty2@calricula.com"},
-    "dev-faculty-003": {"sub": "test_faculty_003", "email": "faculty3@calricula.com"},
-    "dev-chair-001": {"sub": "test_chair_001", "email": "chair@calricula.com"},
-    "dev-articulation-001": {"sub": "test_articulation_001", "email": "articulation@calricula.com"},
-    "dev-admin-001": {"sub": "test_admin_001", "email": "admin@calricula.com"},
+    "dev-demo-001": {"sub": "test_demo_001", "email": "demo@calricula.example.com"},
+    "dev-faculty-001": {"sub": "test_faculty_001", "email": "faculty@calricula.example.com"},
+    "dev-faculty-002": {"sub": "test_faculty_002", "email": "faculty2@calricula.example.com"},
+    "dev-faculty-003": {"sub": "test_faculty_003", "email": "faculty3@calricula.example.com"},
+    "dev-chair-001": {"sub": "test_chair_001", "email": "chair@calricula.example.com"},
+    "dev-articulation-001": {"sub": "test_articulation_001", "email": "articulation@calricula.example.com"},
+    "dev-admin-001": {"sub": "test_admin_001", "email": "admin@calricula.example.com"},
 }
 
 _client: Optional[PyJWKClient] = None

@@ -113,10 +113,10 @@ def test_dev_token_looks_user_up_by_auth_subject(client, db_session, monkeypatch
     monkeypatch.setitem(
         oidc._DEV_TOKEN_MAP,
         "dev-lookup-001",
-        {"sub": sub, "email": f"devlookup_{unique}@calricula.com"},
+        {"sub": sub, "email": f"devlookup_{unique}@calricula.example.com"},
     )
     existing = User(
-        email=f"devlookup_{unique}@calricula.com",
+        email=f"devlookup_{unique}@calricula.example.com",
         auth_subject=sub,
         auth_issuer="dev",
         full_name="Dev Lookup User",
@@ -142,7 +142,7 @@ def test_dev_token_auto_provisions_with_dev_issuer(client, monkeypatch):
     monkeypatch.setattr(settings, "AUTH_DEV_MODE", True)
     unique = uuid.uuid4().hex[:8]
     sub = f"test_devnew_{unique}"
-    email = f"devnew_{unique}@calricula.com"
+    email = f"devnew_{unique}@calricula.example.com"
     monkeypatch.setitem(
         oidc._DEV_TOKEN_MAP, "dev-newbie-001", {"sub": sub, "email": email}
     )
@@ -181,7 +181,7 @@ def test_forged_token_is_401_even_in_dev_mode(client, monkeypatch):
 def test_login_with_id_token_provisions_user_with_email(client):
     unique = uuid.uuid4().hex[:8]
     sub = f"logto_new_{unique}"
-    email = f"new_{unique}@calricula.com"
+    email = f"new_{unique}@calricula.example.com"
     token = _tok(
         aud=CLIENT_ID, sub=sub, email=email, email_verified=True, name="New Person"
     )
@@ -208,7 +208,7 @@ def test_login_relinks_legacy_row_by_verified_email(client, db_session):
     """A pre-migration row (auth_issuer NULL, subject still the retired
     provider's uid) is adopted by the Logto subject on first sign-in."""
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_{unique}@calricula.com"
+    email = f"legacy_{unique}@calricula.example.com"
     legacy = User(
         email=email,
         auth_subject=f"fb_legacy_{unique}",
@@ -240,7 +240,7 @@ def test_login_does_not_relink_on_unverified_email(client, db_session):
     """An unverified email is not proof of ownership -- it must never adopt an
     existing row; a separate user is provisioned instead."""
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_unverified_{unique}@calricula.com"
+    email = f"legacy_unverified_{unique}@calricula.example.com"
     legacy = User(
         email=email,
         auth_subject=f"fb_legacy_{unique}",
@@ -275,7 +275,7 @@ def test_login_does_not_relink_a_row_that_already_has_an_issuer(client, db_sessi
     linked to an issuer must not be hijacked by another subject claiming the
     same email."""
     unique = uuid.uuid4().hex[:8]
-    email = f"linked_{unique}@calricula.com"
+    email = f"linked_{unique}@calricula.example.com"
     linked = User(
         email=email,
         auth_subject=f"logto_owner_{unique}",
@@ -304,10 +304,10 @@ def test_login_does_not_relink_a_row_that_already_has_an_issuer(client, db_sessi
 def test_login_does_not_relink_a_seeded_dev_row(client, db_session):
     """Seeded accounts carry auth_issuer="dev" (seeds/seed_users.py), so a
     Logto identity presenting the same verified address -- including
-    admin@calricula.com, which no deployer's domain controls -- provisions a
+    admin@calricula.example.com, which no deployer's domain controls -- provisions a
     fresh row rather than adopting the seeded one."""
     unique = uuid.uuid4().hex[:8]
-    email = f"seeded_admin_{unique}@calricula.com"
+    email = f"seeded_admin_{unique}@calricula.example.com"
     seeded = User(
         email=email,
         auth_subject=f"test_admin_{unique}",
@@ -349,7 +349,7 @@ def test_login_merges_placeholder_row_into_legacy_row(client, db_session):
     ID token then arrives, the legacy row is adopted and the placeholder is
     deleted -- the user ends up on the account that holds their role."""
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_race_{unique}@calricula.com"
+    email = f"legacy_race_{unique}@calricula.example.com"
     legacy = User(
         email=email,
         auth_subject=f"fb_legacy_{unique}",
@@ -393,7 +393,7 @@ def test_login_keeps_placeholder_when_legacy_match_is_ambiguous(client, db_sessi
     """Two NULL-issuer rows sharing the address: neither is adopted (the same
     rule as the plain re-link), so the placeholder is kept and repaired."""
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_dup_{unique}@calricula.com"
+    email = f"legacy_dup_{unique}@calricula.example.com"
     ids = []
     for n in (1, 2):
         row = User(
@@ -435,7 +435,7 @@ def test_login_abandons_merge_when_placeholder_has_dependants(client, db_session
     refused: fall back to keeping (and repairing) the placeholder, leave the
     legacy row for the deployer, and say so in the log."""
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_dep_{unique}@calricula.com"
+    email = f"legacy_dep_{unique}@calricula.example.com"
     legacy = User(
         email=email,
         auth_subject=f"fb_legacy_{unique}",
@@ -499,7 +499,7 @@ def test_demo_mode_login_rejects_non_demo_email(client, monkeypatch):
     token = _tok(
         aud=CLIENT_ID,
         sub=f"logto_nondemo_{unique}",
-        email=f"faculty_{unique}@calricula.com",
+        email=f"faculty_{unique}@calricula.example.com",
         email_verified=True,
     )
 
@@ -518,7 +518,7 @@ def test_demo_mode_login_allows_demo_email(client, monkeypatch):
     token = _tok(
         aud=CLIENT_ID,
         sub=sub,
-        email=f"demo_{unique}@calricula.com",
+        email=f"demo_{unique}@calricula.example.com",
         email_verified=True,
     )
 
@@ -604,7 +604,7 @@ def test_login_with_unverified_email_provisions_placeholder(client):
     token = _tok(
         aud=CLIENT_ID,
         sub=sub,
-        email=f"victim_{unique}@calricula.com",
+        email=f"victim_{unique}@calricula.example.com",
         email_verified=False,
         name="Claims To Be Someone",
     )
@@ -623,7 +623,7 @@ def test_login_replaces_placeholder_email_with_verified_email(client):
     access-token path left behind is repaired."""
     unique = uuid.uuid4().hex[:8]
     sub = f"logto_repair_{unique}"
-    email = f"repair_{unique}@calricula.com"
+    email = f"repair_{unique}@calricula.example.com"
 
     assert client.get(PROTECTED_URL, headers=_bearer(_tok(sub=sub))).status_code == 200
     assert _by_subject(sub).email == f"{sub}@oidc.invalid"
@@ -645,7 +645,7 @@ def test_login_does_not_overwrite_a_real_email(client, db_session):
     from a token, verified or not."""
     unique = uuid.uuid4().hex[:8]
     sub = f"logto_stable_{unique}"
-    stored = f"stored_{unique}@calricula.com"
+    stored = f"stored_{unique}@calricula.example.com"
     user = User(
         email=stored,
         auth_subject=sub,
@@ -662,7 +662,7 @@ def test_login_does_not_overwrite_a_real_email(client, db_session):
             _tok(
                 aud=CLIENT_ID,
                 sub=sub,
-                email=f"other_{unique}@calricula.com",
+                email=f"other_{unique}@calricula.example.com",
                 email_verified=True,
             )
         ),
@@ -688,7 +688,7 @@ def test_login_repairs_placeholder_full_name(client):
             _tok(
                 aud=CLIENT_ID,
                 sub=sub,
-                email=f"named_{unique}@calricula.com",
+                email=f"named_{unique}@calricula.example.com",
                 email_verified=True,
                 name="Real Name",
             )
@@ -709,7 +709,7 @@ def test_demo_mode_login_rejects_unverified_demo_email(client, monkeypatch):
     token = _tok(
         aud=CLIENT_ID,
         sub=sub,
-        email=f"demo_{unique}@calricula.com",
+        email=f"demo_{unique}@calricula.example.com",
         email_verified=False,
     )
 
@@ -729,7 +729,7 @@ def test_legacy_relink_can_be_disabled(client, db_session, monkeypatch):
     AUTH_LEGACY_RELINK=false and email matching stops adopting rows."""
     monkeypatch.setattr(settings, "AUTH_LEGACY_RELINK", False)
     unique = uuid.uuid4().hex[:8]
-    email = f"legacy_closed_{unique}@calricula.com"
+    email = f"legacy_closed_{unique}@calricula.example.com"
     legacy = User(
         email=email,
         auth_subject=f"fb_legacy_{unique}",
@@ -779,11 +779,11 @@ def test_demo_mode_refuses_an_existing_non_demo_user(client, db_session, monkeyp
     monkeypatch.setitem(
         oidc._DEV_TOKEN_MAP,
         "dev-nondemo-001",
-        {"sub": sub, "email": f"faculty_{unique}@calricula.com"},
+        {"sub": sub, "email": f"faculty_{unique}@calricula.example.com"},
     )
     db_session.add(
         User(
-            email=f"faculty_{unique}@calricula.com",
+            email=f"faculty_{unique}@calricula.example.com",
             auth_subject=sub,
             auth_issuer="dev",
             full_name="Regular Faculty",
@@ -810,11 +810,11 @@ def test_demo_mode_allows_an_existing_demo_user(client, db_session, monkeypatch)
     monkeypatch.setitem(
         oidc._DEV_TOKEN_MAP,
         "dev-isdemo-001",
-        {"sub": sub, "email": f"demo_{unique}@calricula.com"},
+        {"sub": sub, "email": f"demo_{unique}@calricula.example.com"},
     )
     db_session.add(
         User(
-            email=f"demo_{unique}@calricula.com",
+            email=f"demo_{unique}@calricula.example.com",
             auth_subject=sub,
             auth_issuer="dev",
             full_name="Demo Person",

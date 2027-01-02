@@ -19,7 +19,7 @@ A traditional academic "catalog of record" interface — parchment ground, a dee
 - **Approval Workflows**: Role-based review process (Faculty → Department → Committee → Articulation → Approved)
 - **Program Management**: Degree and certificate program builder with 60-unit limit validation
 - **Labor Market Data**: BLS integration with occupational wages, employment projections, and county employment data
-- **Academic "Catalog of Record" Design**: Traditional collegiate interface — parchment ground, navy crest, gold rules, and ruled data tables (light-only, WCAG 2.2 AA)
+- **Academic "Catalog of Record" Design**: Traditional collegiate interface — parchment ground, navy crest, gold rules, and ruled data tables (light-only, designed toward WCAG 2.2 AA; no conformance report is published)
 
 ## Tech Stack
 
@@ -79,10 +79,10 @@ All test users use password: `Test123!`
 
 | Email | Role | Permissions |
 |-------|------|-------------|
-| faculty@calricula.com | Faculty | Create/edit own courses |
-| chair@calricula.com | Curriculum Chair | Review queue, approve courses |
-| articulation@calricula.com | Articulation Officer | C-ID alignment, transfer review |
-| admin@calricula.com | Admin | Full system access |
+| faculty@calricula.example.com | Faculty | Create/edit own courses |
+| chair@calricula.example.com | Curriculum Chair | Review queue, approve courses |
+| articulation@calricula.example.com | Articulation Officer | C-ID alignment, transfer review |
+| admin@calricula.example.com | Admin | Full system access |
 
 ---
 
@@ -195,7 +195,7 @@ OIDC provider. In short:
 5. For local work with no tenant at all, set `AUTH_DEV_MODE=true` and
    `NEXT_PUBLIC_AUTH_DEV_MODE=true` instead — no Logto setup required.
 
-The seeded test users (`faculty@`, `chair@`, `admin@calricula.com`, ...) exist
+The seeded test users (`faculty@`, `chair@`, `admin@calricula.example.com`, ...) exist
 for dev mode only. They are stamped `auth_issuer = 'dev'`, so a Logto identity
 with one of those addresses gets its own fresh account rather than adopting
 the seeded one; do not create them in a production tenant, and do not load
@@ -326,6 +326,8 @@ Ensure these are set for production:
 
 ```env
 ENVIRONMENT=production
+DOMAIN=<your-public-host-name>
+LOGTO_BASE_URL=<your-public-https-address>
 DB_PASSWORD=<strong-unique-password>
 GOOGLE_API_KEY=<production-api-key>
 OIDC_ISSUER=<production-logto-tenant-issuer>

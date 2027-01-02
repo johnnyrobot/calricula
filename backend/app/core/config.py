@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     # Trusted hosts (defense-in-depth for the Host header; pairs with the
     # Starlette BadHost fix, CVE-2026-48710). Defaults to "*" to avoid breaking
     # availability; PRODUCTION SHOULD set ALLOWED_HOSTS to the real domains,
-    # e.g. ALLOWED_HOSTS='["calricula.com","api.calricula.com"]'.
+    # e.g. ALLOWED_HOSTS='["calricula.example.com","api.calricula.example.com"]'.
     ALLOWED_HOSTS: List[str] = ["*"]
 
     # OIDC (Logto) -- ADR-0001. The only authentication provider; tokens are
@@ -149,7 +149,7 @@ class Settings(BaseSettings):
                     "ALLOWED_HOSTS (current value: "
                     f"{self.ALLOWED_HOSTS!r}). Set the real trusted hostnames to "
                     "defend against Host-header attacks, e.g. "
-                    "ALLOWED_HOSTS='[\"calricula.com\",\"api.calricula.com\"]'."
+                    "ALLOWED_HOSTS='[\"calricula.example.com\",\"api.calricula.example.com\"]'."
                 )
 
             missing_oidc = [
