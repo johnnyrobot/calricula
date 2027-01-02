@@ -276,8 +276,8 @@ export default function LoginPage() {
                 </button>
 
                 <p className="text-sm text-slate-600">
-                  Development mode: sign in as one of the seeded accounts
-                  (faculty@, chair@, articulation@, admin@calricula.example.com).
+                  Development mode: sign in as one of the seeded accounts, for
+                  example faculty@calricula.example.com.
                 </p>
               </form>
             )}

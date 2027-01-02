@@ -214,8 +214,7 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-const DEV_LOGIN_HINT =
-  'Invalid email or password. Dev users: demo@calricula.example.com, faculty@calricula.example.com, chair@calricula.example.com, admin@calricula.example.com';
+const DEV_LOGIN_HINT = `Invalid email or password. Dev users: ${Object.keys(DEV_USERS).join(', ')}`;
 
 const FORBIDDEN_MESSAGE =
   'This deployment only admits demo accounts. Please sign in with a demo account.';

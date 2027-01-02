@@ -326,6 +326,8 @@ Ensure these are set for production:
 
 ```env
 ENVIRONMENT=production
+DOMAIN=<your-public-host-name>
+LOGTO_BASE_URL=<your-public-https-address>
 DB_PASSWORD=<strong-unique-password>
 GOOGLE_API_KEY=<production-api-key>
 OIDC_ISSUER=<production-logto-tenant-issuer>
