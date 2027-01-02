@@ -22,8 +22,8 @@ test.describe('Login and Dashboard Exploration', () => {
 
     // Step 2: Fill in email field
     console.log('\n=== STEP 2: Filling Email Field ===');
-    await page.fill('input[type="email"]', 'demo@calricula.com');
-    console.log('Email field filled: demo@calricula.com');
+    await page.fill('input[type="email"]', 'demo@calricula.example.com');
+    console.log('Email field filled: demo@calricula.example.com');
 
     // Step 3: Fill in password field
     console.log('\n=== STEP 3: Filling Password Field ===');

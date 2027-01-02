@@ -108,49 +108,49 @@ export const refreshDelaySeconds = (expiresIn: number): number =>
 
 // Mock user profiles for development mode
 const DEV_USERS: Record<string, UserProfile> = {
-  'demo@calricula.com': {
+  'demo@calricula.example.com': {
     id: 'dev-demo-001',
-    email: 'demo@calricula.com',
+    email: 'demo@calricula.example.com',
     full_name: 'Demo User',
     role: 'Faculty',
     department_name: 'General',
   },
-  'faculty@calricula.com': {
+  'faculty@calricula.example.com': {
     id: 'dev-faculty-001',
-    email: 'faculty@calricula.com',
+    email: 'faculty@calricula.example.com',
     full_name: 'Dr. Maria Garcia',
     role: 'Faculty',
     department_name: 'Mathematics',
   },
-  'faculty2@calricula.com': {
+  'faculty2@calricula.example.com': {
     id: 'dev-faculty-002',
-    email: 'faculty2@calricula.com',
+    email: 'faculty2@calricula.example.com',
     full_name: 'Prof. James Chen',
     role: 'Faculty',
     department_name: 'English',
   },
-  'faculty3@calricula.com': {
+  'faculty3@calricula.example.com': {
     id: 'dev-faculty-003',
-    email: 'faculty3@calricula.com',
+    email: 'faculty3@calricula.example.com',
     full_name: 'Dr. Sarah Johnson',
     role: 'Faculty',
     department_name: 'Computer Science',
   },
-  'chair@calricula.com': {
+  'chair@calricula.example.com': {
     id: 'dev-chair-001',
-    email: 'chair@calricula.com',
+    email: 'chair@calricula.example.com',
     full_name: 'Dr. Robert Williams',
     role: 'CurriculumChair',
   },
-  'articulation@calricula.com': {
+  'articulation@calricula.example.com': {
     id: 'dev-articulation-001',
-    email: 'articulation@calricula.com',
+    email: 'articulation@calricula.example.com',
     full_name: 'Ms. Lisa Thompson',
     role: 'ArticulationOfficer',
   },
-  'admin@calricula.com': {
+  'admin@calricula.example.com': {
     id: 'dev-admin-001',
-    email: 'admin@calricula.com',
+    email: 'admin@calricula.example.com',
     full_name: 'Mr. David Martinez',
     role: 'Admin',
   },
@@ -215,7 +215,7 @@ interface AuthProviderProps {
 }
 
 const DEV_LOGIN_HINT =
-  'Invalid email or password. Dev users: demo@calricula.com, faculty@calricula.com, chair@calricula.com, admin@calricula.com';
+  'Invalid email or password. Dev users: demo@calricula.example.com, faculty@calricula.example.com, chair@calricula.example.com, admin@calricula.example.com';
 
 const FORBIDDEN_MESSAGE =
   'This deployment only admits demo accounts. Please sign in with a demo account.';

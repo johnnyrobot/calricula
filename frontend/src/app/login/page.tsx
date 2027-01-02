@@ -202,7 +202,7 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={isSubmitting}
                     className="luminous-input"
-                    placeholder="you@laccd.edu"
+                    placeholder="you@example.edu"
                   />
                 </div>
 
@@ -277,7 +277,7 @@ export default function LoginPage() {
 
                 <p className="text-sm text-slate-600">
                   Development mode: sign in as one of the seeded accounts
-                  (faculty@, chair@, articulation@, admin@calricula.com).
+                  (faculty@, chair@, articulation@, admin@calricula.example.com).
                 </p>
               </form>
             )}

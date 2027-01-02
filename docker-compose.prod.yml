@@ -38,7 +38,8 @@ services:
       - "443:443"
       - "443:443/udp"  # HTTP/3
     environment:
-      - DOMAIN=calricula.com
+      # Your public host name, for example calricula.example.com. Set it in .env.
+      - DOMAIN=${DOMAIN:?Set DOMAIN in .env to your public host name}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -158,7 +159,7 @@ services:
       dockerfile: Dockerfile.prod
       args:
         # API URL should match your domain for client-side requests
-        - NEXT_PUBLIC_API_URL=https://calricula.com
+        - NEXT_PUBLIC_API_URL=https://${DOMAIN:?Set DOMAIN in .env to your public host name}
         # Advertise Logto sign-in to the browser; baked in at build time like
         # every other NEXT_PUBLIC_ variable.
         - NEXT_PUBLIC_LOGTO_ENABLED=${NEXT_PUBLIC_LOGTO_ENABLED:-false}
@@ -174,7 +175,7 @@ services:
       - LOGTO_APP_ID=${LOGTO_APP_ID}
       - LOGTO_APP_SECRET=${LOGTO_APP_SECRET}
       - LOGTO_COOKIE_SECRET=${LOGTO_COOKIE_SECRET}
-      - LOGTO_BASE_URL=${LOGTO_BASE_URL:-https://calricula.com}
+      - LOGTO_BASE_URL=${LOGTO_BASE_URL:-https://${DOMAIN}}
       - LOGTO_API_RESOURCE=${LOGTO_API_RESOURCE}
       - LOGTO_APPLICATIONX_RESOURCE=${LOGTO_APPLICATIONX_RESOURCE}
     # Frontend not exposed externally - Caddy proxies to it

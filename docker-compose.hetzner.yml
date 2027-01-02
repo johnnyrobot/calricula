@@ -34,7 +34,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile.prod
       args:
-        - NEXT_PUBLIC_API_URL=https://calricula.com
+        # Your public https address, for example https://calricula.example.com. Set it in .env.
+        - NEXT_PUBLIC_API_URL=${PUBLIC_URL:?Set PUBLIC_URL in .env to your public https address}
         - NEXT_PUBLIC_LOGTO_ENABLED=${NEXT_PUBLIC_LOGTO_ENABLED:-false}
     container_name: calricula-frontend
     restart: unless-stopped
@@ -46,7 +47,7 @@ services:
       - LOGTO_APP_ID=${LOGTO_APP_ID}
       - LOGTO_APP_SECRET=${LOGTO_APP_SECRET}
       - LOGTO_COOKIE_SECRET=${LOGTO_COOKIE_SECRET}
-      - LOGTO_BASE_URL=${LOGTO_BASE_URL:-https://calricula.com}
+      - LOGTO_BASE_URL=${LOGTO_BASE_URL:-${PUBLIC_URL}}
       - LOGTO_API_RESOURCE=${LOGTO_API_RESOURCE}
       - LOGTO_APPLICATIONX_RESOURCE=${LOGTO_APPLICATIONX_RESOURCE}
     deploy:

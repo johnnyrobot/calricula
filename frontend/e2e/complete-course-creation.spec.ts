@@ -10,7 +10,7 @@ import { test, expect } from '@playwright/test';
  */
 
 const TEST_CREDENTIALS = {
-  email: 'demo@calricula.com',
+  email: 'demo@calricula.example.com',
   password: 'Test123!'
 };
 

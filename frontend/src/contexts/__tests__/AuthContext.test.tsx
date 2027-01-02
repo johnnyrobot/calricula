@@ -21,7 +21,7 @@ import { AuthProvider, useAuth, refreshDelaySeconds } from '../AuthContext';
 
 const PROFILE = {
   id: 'u-1',
-  email: 'real@calricula.com',
+  email: 'real@calricula.example.com',
   full_name: 'Real User',
   role: 'Admin' as const,
   department_name: 'Mathematics',
@@ -75,8 +75,8 @@ function Consumer() {
       <span data-testid="error">{auth.error ?? ''}</span>
       <span data-testid="token">{tokenOut}</span>
       <span data-testid="app-token">{appTokenOut}</span>
-      <button onClick={() => auth.login('faculty@calricula.com', 'Test123!').catch(() => {})}>good-login</button>
-      <button onClick={() => auth.login('faculty@calricula.com', 'wrong').catch(() => {})}>bad-login</button>
+      <button onClick={() => auth.login('faculty@calricula.example.com', 'Test123!').catch(() => {})}>good-login</button>
+      <button onClick={() => auth.login('faculty@calricula.example.com', 'wrong').catch(() => {})}>bad-login</button>
       <button onClick={() => auth.logout().catch(() => {})}>logout</button>
       <button onClick={() => auth.clearError()}>clear-error</button>
       <button onClick={() => auth.signInWithProvider()}>provider-signin</button>
@@ -199,11 +199,11 @@ describe('Dev bypass mode (localStorage override)', () => {
     await waitFor(() => expect(screen.getByTestId('loading')).toHaveTextContent('false'));
     await user.click(screen.getByText('good-login'));
 
-    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('faculty@calricula.com'));
+    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('faculty@calricula.example.com'));
     expect(screen.getByTestId('role')).toHaveTextContent('Faculty');
     expect(screen.getByTestId('authed')).toHaveTextContent('true');
     // Session is persisted for reloads (a mock profile, never a token).
-    expect(window.sessionStorage.getItem('dev_user')).toContain('faculty@calricula.com');
+    expect(window.sessionStorage.getItem('dev_user')).toContain('faculty@calricula.example.com');
     // No auth route was called in dev mode.
     expect(global.fetch).not.toHaveBeenCalled();
   });
@@ -250,10 +250,10 @@ describe('Dev bypass mode (localStorage override)', () => {
   it('restores a persisted dev session from sessionStorage on mount', async () => {
     window.sessionStorage.setItem(
       'dev_user',
-      JSON.stringify({ id: 'dev-chair-001', email: 'chair@calricula.com', full_name: 'Chair', role: 'CurriculumChair' })
+      JSON.stringify({ id: 'dev-chair-001', email: 'chair@calricula.example.com', full_name: 'Chair', role: 'CurriculumChair' })
     );
     renderAuth();
-    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('chair@calricula.com'));
+    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('chair@calricula.example.com'));
     expect(screen.getByTestId('authed')).toHaveTextContent('true');
   });
 
@@ -301,7 +301,7 @@ describe('Logto mode', () => {
     const user = userEvent.setup();
     renderAuth();
 
-    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('real@calricula.com'));
+    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('real@calricula.example.com'));
     expect(screen.getByTestId('mode')).toHaveTextContent('logto');
     expect(screen.getByTestId('role')).toHaveTextContent('Admin');
     expect(screen.getByTestId('authed')).toHaveTextContent('true');
@@ -605,7 +605,7 @@ describe('Logto mode', () => {
 
     // A missing/dead ApplicationX resource must not break Calricula sign-in.
     expect(screen.getByTestId('authed')).toHaveTextContent('true');
-    expect(screen.getByTestId('user')).toHaveTextContent('real@calricula.com');
+    expect(screen.getByTestId('user')).toHaveTextContent('real@calricula.example.com');
   });
 
   it('getToken("applicationx") returns null on 404 (resource not configured) without signing the user out', async () => {

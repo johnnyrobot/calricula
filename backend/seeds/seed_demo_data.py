@@ -1,6 +1,6 @@
 """
 Calricula - Demo User Data Seed
-Creates comprehensive demo data for demo@calricula.com including:
+Creates comprehensive demo data for demo@calricula.example.com including:
 - Courses in various statuses (drafts, in review, approved)
 - Notifications
 - Workflow history
@@ -455,12 +455,12 @@ def create_comments(session: Session, demo_user: User, chair: User, courses: dic
 
 def seed_demo_data():
     """
-    Seed comprehensive demo data for demo@calricula.com user.
+    Seed comprehensive demo data for demo@calricula.example.com user.
     """
     with Session(engine) as session:
         # Get demo user
         demo_user = session.exec(
-            select(User).where(User.email == "demo@calricula.com")
+            select(User).where(User.email == "demo@calricula.example.com")
         ).first()
 
         if not demo_user:
@@ -469,7 +469,7 @@ def seed_demo_data():
 
         # Get curriculum chair for notifications/comments
         chair = session.exec(
-            select(User).where(User.email == "chair@calricula.com")
+            select(User).where(User.email == "chair@calricula.example.com")
         ).first()
 
         # Get department lookup

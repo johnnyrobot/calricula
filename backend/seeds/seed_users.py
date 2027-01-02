@@ -22,12 +22,12 @@ from app.models.department import Department
 #
 # auth_issuer is "dev" (never NULL): POST /api/auth/login adopts any row whose
 # auth_issuer IS NULL on a verified-email match (AUTH_LEGACY_RELINK), and a
-# seeded ADMIN row at admin@calricula.com must not be adoptable by whoever can
+# seeded ADMIN row at admin@calricula.example.com must not be adoptable by whoever can
 # present that address through the deployer's Logto tenant. The dev-token
 # lookup is by auth_subject alone, so the issuer value does not affect it.
 SEED_USERS = [
     {
-        "email": "faculty@calricula.com",
+        "email": "faculty@calricula.example.com",
         "full_name": "Dr. Maria Garcia",
         "role": UserRole.FACULTY,
         "department_code": "MATH",
@@ -35,7 +35,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "faculty2@calricula.com",
+        "email": "faculty2@calricula.example.com",
         "full_name": "Prof. James Chen",
         "role": UserRole.FACULTY,
         "department_code": "ENGL",
@@ -43,7 +43,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "faculty3@calricula.com",
+        "email": "faculty3@calricula.example.com",
         "full_name": "Dr. Sarah Johnson",
         "role": UserRole.FACULTY,
         "department_code": "CS",
@@ -51,7 +51,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "chair@calricula.com",
+        "email": "chair@calricula.example.com",
         "full_name": "Dr. Robert Williams",
         "role": UserRole.CURRICULUM_CHAIR,
         "department_code": None,
@@ -59,7 +59,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "articulation@calricula.com",
+        "email": "articulation@calricula.example.com",
         "full_name": "Ms. Lisa Thompson",
         "role": UserRole.ARTICULATION_OFFICER,
         "department_code": None,
@@ -67,7 +67,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "admin@calricula.com",
+        "email": "admin@calricula.example.com",
         "full_name": "Mr. David Martinez",
         "role": UserRole.ADMIN,
         "department_code": None,
@@ -75,7 +75,7 @@ SEED_USERS = [
         "auth_issuer": "dev",
     },
     {
-        "email": "demo@calricula.com",
+        "email": "demo@calricula.example.com",
         "full_name": "Demo User",
         "role": UserRole.FACULTY,
         "department_code": None,  # General faculty, no specific department

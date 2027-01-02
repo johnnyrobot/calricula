@@ -23,25 +23,25 @@ import { test, expect, Page } from '@playwright/test';
 
 const TEST_USERS = {
   faculty: {
-    email: 'faculty@calricula.com',
+    email: 'faculty@calricula.example.com',
     password: 'Test123!',
     role: 'Faculty',
     name: 'Dr. Maria Garcia',
   },
   chair: {
-    email: 'chair@calricula.com',
+    email: 'chair@calricula.example.com',
     password: 'Test123!',
     role: 'CurriculumChair',
     name: 'Dr. Robert Williams',
   },
   articulation: {
-    email: 'articulation@calricula.com',
+    email: 'articulation@calricula.example.com',
     password: 'Test123!',
     role: 'ArticulationOfficer',
     name: 'Ms. Lisa Thompson',
   },
   admin: {
-    email: 'admin@calricula.com',
+    email: 'admin@calricula.example.com',
     password: 'Test123!',
     role: 'Admin',
     name: 'Mr. David Martinez',

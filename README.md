@@ -79,10 +79,10 @@ All test users use password: `Test123!`
 
 | Email | Role | Permissions |
 |-------|------|-------------|
-| faculty@calricula.com | Faculty | Create/edit own courses |
-| chair@calricula.com | Curriculum Chair | Review queue, approve courses |
-| articulation@calricula.com | Articulation Officer | C-ID alignment, transfer review |
-| admin@calricula.com | Admin | Full system access |
+| faculty@calricula.example.com | Faculty | Create/edit own courses |
+| chair@calricula.example.com | Curriculum Chair | Review queue, approve courses |
+| articulation@calricula.example.com | Articulation Officer | C-ID alignment, transfer review |
+| admin@calricula.example.com | Admin | Full system access |
 
 ---
 
@@ -195,7 +195,7 @@ OIDC provider. In short:
 5. For local work with no tenant at all, set `AUTH_DEV_MODE=true` and
    `NEXT_PUBLIC_AUTH_DEV_MODE=true` instead — no Logto setup required.
 
-The seeded test users (`faculty@`, `chair@`, `admin@calricula.com`, ...) exist
+The seeded test users (`faculty@`, `chair@`, `admin@calricula.example.com`, ...) exist
 for dev mode only. They are stamped `auth_issuer = 'dev'`, so a Logto identity
 with one of those addresses gets its own fresh account rather than adopting
 the seeded one; do not create them in a production tenant, and do not load

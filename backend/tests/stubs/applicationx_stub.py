@@ -19,7 +19,7 @@ Behaviour is driven by environment variables:
     STUB_DOWN=1   every route answers 503 (outage, EMBEDDED case 9).
 
 The forwarded bearer decides access: `dev-articulation-001` (the dev-mode
-token for articulation@calricula.com) gets `access_required`; any other
+token for articulation@calricula.example.com) gets `access_required`; any other
 non-empty bearer is accepted. In dev mode the broker forwards a `dev-*`
 token; in production it forwards the Logto access token Calricula obtains
 via `getToken('applicationx')` (audience LOGTO_APPLICATIONX_RESOURCE,

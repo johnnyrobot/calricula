@@ -178,7 +178,7 @@ def test_resolve_dev_token_returns_sub_when_dev_mode_on(monkeypatch):
     claims = oidc.resolve_dev_token("dev-faculty-001")
     assert claims is not None
     assert claims["sub"] == "test_faculty_001"
-    assert claims["email"] == "faculty@calricula.com"
+    assert claims["email"] == "faculty@calricula.example.com"
     assert claims["email_verified"] is True
 
 

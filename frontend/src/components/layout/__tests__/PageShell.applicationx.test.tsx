@@ -3,7 +3,7 @@ import PageShell from '../PageShell';
 
 jest.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
-    user: { id: 'u', email: 'f@calricula.com', full_name: 'F', role: 'Faculty' },
+    user: { id: 'u', email: 'f@calricula.example.com', full_name: 'F', role: 'Faculty' },
     loading: false,
     isAuthenticated: true,
     logout: jest.fn(),
